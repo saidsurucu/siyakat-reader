@@ -8,7 +8,8 @@ Usage:
   3. `python3 siyakat_lexicon.py --query "evsat"`  -> Keyword search across Latin, Ottoman Unicode, and meanings.
   4. `python3 siyakat_lexicon.py --genre cizye`    -> Filter formulas/terms for a specific register genre:
                                                       hijri | mevacib | merdiven | tahrir | cizye | evkaf |
-                                                      avariz | mukataa | timar | kontrol | units | ehli_hiref
+                                                      avariz | mukataa | timar | kontrol | units | ehli_hiref |
+                                                      tezkire | lugat
   5. `python3 siyakat_lexicon.py --lint "<metin_veya_@dosya>"`
                                                    -> Audits Ottoman Arabic-script transcription against
                                                       `ottoman-ocr-unicode` rules (flags U+0643/064A/0649/0629/06C0/06C1/06F0-06F9).
@@ -16,6 +17,7 @@ Usage:
 
 import argparse
 import json
+from pathlib import Path
 import sys
 import unicodedata
 
@@ -47,6 +49,7 @@ LOOSE_MAP = {
 GENRES = [
     "hijri", "mevacib", "merdiven", "tahrir", "cizye", "evkaf",
     "avariz", "mukataa", "timar", "kontrol", "units", "ehli_hiref",
+    "tezkire", "lugat",
 ]
 
 
@@ -256,6 +259,11 @@ LEXICON = [
     {"sigil": "", "ottoman": "عن شاگردان آمد / رفت به‌استادان", "latin": "an-şâkirdân âmed / reft be-üstâdân", "genre": "ehli_hiref", "meaning": "Çıraklıktan ustalığa terfi şerhleri (aynı defterde iki kez sayılmamalı!)."},
     {"sigil": "", "ottoman": "کاتبان کتب / مجلدان / نقاشان / زرگران / شمشیرگران", "latin": "kâtibân-ı kütüb / mücellidân / nakkâşân / zergerân / şemşîrgerân", "genre": "ehli_hiref", "meaning": "Başlıca Ehl-i Hiref-i Hâssa sanatkâr bölükleri."},
 ]
+
+_EXTENDED_LEXICON_PATH = Path(__file__).resolve().parents[1] / "resources" / "siyakat_extended_lexicon.json"
+if _EXTENDED_LEXICON_PATH.is_file():
+    with _EXTENDED_LEXICON_PATH.open("r", encoding="utf-8") as _ext_f:
+        LEXICON.extend(json.load(_ext_f))
 
 
 def _match_rasm_entry(query: str, entry_ottoman: str, strict: bool = False):

@@ -101,5 +101,34 @@ Siyakat metinlerinde bir kez yazılan şahıs, köy veya vakıf adı alt satırl
 
 - **Gelir / Tahsilat:** `عن تحویل ...` (*an-tahvîl-i* — memuriyet/iltizam döneminden), `عن مال ...` (*an-mâl-ı*), `عن محصول ...` (*an-mahsûl-i*), `عن ید / بدست / بمعرفت ...` (*... eliyle / marifetiyle*), `در ذمت ...` (*der-zimmet-i* — zimmetinde kalan).
 - **Gider / Mahsup:** `وضع من‌ذلک` (*vuzi'a min-zâlik* — bundan düşülen), `منها` (*minhâ*), `بجهت ...` (*be-cihet-i* — ücret/tahsisat için), `بهای ...` (*bahâ-i* — satın alma bedeli), `برای ...` (*berây-ı* — ... için), `برموجب ...` (*ber-mûceb-i* — ... gereğince).
-- **Farsça Durum Fiilleri:** `آمد / نیامد` (*âmed / ne-âmed*), `رفت` (*reft*), `شد / شده / نشده` (*şüd / şüde / ne-şüde*), `داده / ستاده` (*dâde / sitâde*), `رسید` (*resîd* — tam kapandı), `مقرر کرده` (*mukarrer kerde*).
+- **Farsça Durum Fiilleri:** `آمد / نیامد` (*âmed / ne-âmed*), `رفت` (*reft*), `شد / شده / نشده` (*şüd / şüde / ne-şüde*), `شده فرموده / داده فرموده / نوشته فرموده` (*şüde / dâde / nüvişte fermûde* — "... olması/verilmesi/yazılması buyruldu"), `داده / ستاده` (*dâde / sitâde*), `رسید` (*resîd* — tam kapandı), `مقرر کرده` (*mukarrer kerde*).
 - **Kadı Tasdik İbareleri (*İbâre-i Tasdîk* — Siyakat Değil, Ta'lîk Kırması!):** Defter sonundaki müfettiş kadı onayları Arapça ve *ta'lîk* kırmasıyla yazılır: `حرره العبد الفقیر ... القاضی بـ... المفتش` (Fekete s. 53).
+
+---
+
+## 5. Tek Varaklık BOA Maliye Evrakı: Tahvîl, İrsâliye, Hazine Tezkiresi ve Ruûs Şablonları (`--genre tezkire`)
+
+Çok sütunlu defterlerden farklı olarak müstakil bir varak ortasına 2–6 satır halinde yazılan BOA tahvîl, irsâliye, mahsup makbuzu ve ruûs kayıtları şu sabit diplomatik iskeletleri izler:
+
+1. **Çift Kanatlı `تحویل` Başlığı ve İlk Kelime Tuzağı (`ع اقچهٔ` vs Şahıs Adı):**
+   - Yalnız hazineye gelir/bakiye girişini bildiren evrak sağ üstte **`[عن] تحویل`** (*[an-] tahvîl-i*) başlığıyla açılır; `یـل` uzantısı orta tepede kırılıp bütün ilk satırın üstünü örten çift kanatlı uzun bir keşîde (`︶︿︶`) oluşturur.
+   - **`تحویل` gövdesinin hemen altına sıkışan ilk ibareyi tek tahmine kilitlemeyin!** Bu dar alanda en sık şu iki kalıptan biri bulunur:
+     - **`ع اقچه =` (`عن اقچهٔ ...`)**: Ör. `عن اقچهٔ وقف مرتزقه‌گان اوقاف صرمه‌کش مصطفی`, `عن اقچهٔ جزیهٔ گبران ادرنه و توابعها`, `عن اقچهٔ مقاطعهٔ ...` (`تحویل` altındaki sıkışık `ع اقچه =` dikey çekişlerini `اهالیٔ` ile karıştırmayın!).
+     - **`[Şahıs Adı + Unvan]`**: Ör. `احمد اغا محصل جزیهٔ گبران سلانیک`, `حسن اغا سرغلام باقی امین گمرک ...`.
+2. **Hazineye Teslim / Bakiye Tahvîl Şablonu ve Satır Sonu İzâfet (`:`) Zinciri:**
+   - Standart cümle iskeleti:
+     > `تحویل — عن اقچهٔ [Gelir/Vakıf Kaynağı] در باقی این قدر مبلغ تسلیم بخزانهٔ عامرهٔ آستانهٔ سعادت شده فرموده الواقع در سنه [Yıl]`
+   - **Geriye Dönen Keşîde Üstü İstifler:** `اوقاف` kelimesinin `ف` kuyruğu veya `مصطفی` kelimesinin `ی` kuyruğu sola düz yatay çizgi halinde uzatılır; kâtip bu çizginin üstüne geri dönerek tamlamanın devamını (`صرمه‌کش`, `در باقی`, `این قدر مبلغ تسلیم`) yazar.
+   - **Satır Sonu İzâfet (`:` / `=`) Kuralı:** Satır en sol uçta üst üste iki nokta (`:`) ile bitiyorsa (ör. 2. satır sonunda `بخزانهٔ عامرهٔ`), bir sonraki satırın ilk kelimesi mutlaka bu izâfetin tamlayanıdır: merkez hazinesi için **`آستانهٔ سعادت`** (*Hizâne-i Âmire-i Âsitâne-i Sa'âdet*), taşra hazinesi için **`ولایت / قلعهٔ ...`** (*Hizâne-i Âmire-i Vilâyet-i ...*) adaylarını ilk sırada sınayın.
+   - **Boş *Bâriz* Durumu:** Metinde `این قدر مبلغ` (*"aşağıda yazılı bu kadar meblağ"*) geçtiği halde alt boşlukta Divan veya Arap-Hint rakamı yoksa belge tutarı henüz işlenmemiş kalem sureti/müsveddesidir; metne tahmini sayı eklemeyin.
+3. **Mahsup ve Başmuhasebe Hazine Tezkiresi Şablonu:**
+   - Taşrada yerinde sarf edilip hazinece hem gelir hem gider kaydedilen mahsup makbuzlarında standart kapanış:
+     > `... تسلیم کرده و خزانهٔ عامره ایراد و مصرف عن محاسبهٔ اول تذکرهٔ خزانه نوشته برموجب امر شریف المؤرخ فی [Tarih] و حجت ظهریهٔ مولانا [Kadı Adı] قاضیٔ [Kaza] و درکنار قلم محاسبهٔ اول و با فرمان شریف`
+4. **Üstten Örten `سنه` Keşîdesi (`در سنه` vs `فی <gün> <ay> سنه`):**
+   - XVII–XVIII. yy. tezkirelerinde tarih sonundaki **`سنه`** kelimesi çoğu kez sola düz yatay bir çizgi halinde çekilip sol uçta aşağı çengellenir ve Hicrî yıl (`١١٠٠`, `١١٠٤`) sol uca yazılır.
+   - Bu yatay `سنه` çizgisinin hemen altında iki küçük harf varsa önce **`در`** (`الواقع در سنه ١١٠٠` — gün/ay belirtilmeyen yıl kaydı) olup olmadığını, önünde `فی` varsa **`<gün> <ay rumuzu>`** (`الواقع فی ٨ ج سنه ١١٠٤`) olup olmadığını birlikte kontrol edin.
+5. **Sağ Alt Köşedeki Ters (`180°` Baş Aşağı) `مقابله شد / صح` Kilidi:**
+   - Tek varaklık tahvîl ve tezkirelerin sağ alt köşesindeki kavisli imza/şerh çoğu kez sayfaya **baş aşağı (`180°` ters)** atılır. Kesiti okumadan önce **`180°` döndürün**: üstte sağdan sola **`مقابله شد`**, altında kuyruğu geniş bir oval çizip sağdan sola kalın düz çizgi halinde yazının üstünden geçen **`صح`** tasdik kilidi yer alır.
+6. **Vakıf Cihet ve Ruûs Kayıt Şablonları:**
+   - `قید شده — مجدداً از آن سبب که برای توجیه ... با عرض ... و رؤوس همایون` (*Kayd şüde: müceddeden ez-ân sebeb ki...*, Yazır 1983 s. 156).
+   - `برات جدید ستاده به نام ... بر وجه مشروطه آمد با عرض ...` (*Berât-ı cedîd sitâde be-nâm-ı...*, Yazır 1983 s. 157).

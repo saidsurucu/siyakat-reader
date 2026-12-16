@@ -21,7 +21,7 @@ Görsel karşılaştırma için ilgili levhayı açıp belge kesitiyle yan yana 
 3. **Bitişmeyen Harflerin Sola Bitişmesi (Kritik Kural!):** Normal imlada kendisinden sonraki harfe asla bitişmeyen **`ا، د، ذ، ر، ز، و`** harfleri siyakatte kalem kaldırılmadığı için soldaki harfe veya bir sonraki kelimeye bitişebilir.
 4. **Dikey Boyut Tersinmesi ve Üst Üste İstifleme:** Kısa harfler (`ب، س، ع`) yukarı doğru uzayarak uzun harf (`ل، ا، ک`) boyuna çıkabilir (ör. `کاتب`, `غایت`); buna karşılık uzun harfler bodurlaşabilir. Aynı kelimenin heceleri sık sık **üst üste** istiflenir (ör. `جانب`, `حالیا`); bu durumda alttaki kelimenin noktası üstteki kelimenin tepesine konabilir (Fekete s. 41, 50).
 5. **Fazladan Diş (*Dendâne*) Eğilimi:** Siyakat kâtipleri `س/ش` veya `ب/ت/ی` birleşimlerinde bazen gerekenden bir fazla diş (*dendâne*) çıkarır (ör. `بها` kelimesinin fazla dişli yazılması; Fekete s. 41).
-6. **Geriye Dönen Yatay Keşîdeler (*Medd*):** Divânîde kelime sonları yukarı-sola kıvrılırken siyakatte `ب، س، ق، ک، ن، ی` sonları **tam yatay ve düz bir çizgi** halinde sola uzatılır; kâtip bu uzun yatay çizginin **üstüne veya altına geri dönerek** cümlenin devamını, kendi adını veya madde sıra numarasını yazar.
+6. **Geriye Dönen Yatay Keşîdeler (*Medd*):** Divânîde kelime sonları yukarı-sola kıvrılırken siyakatte `ب، س، ف، ق، ک، ن، ی` sonları **tam yatay ve düz bir çizgi** halinde sola uzatılır; kâtip bu uzun yatay çizginin **üstüne veya altına geri dönerek** cümlenin devamını (ör. `اوقاف` kelimesinin `ف` kuyruğu üstüne `صرمه`, `مصطفی` kelimesinin `ی` kuyruğu üstüne `در باقی` ve `این قدر`), kendi adını veya madde sıra numarasını yazar.
 7. **Kef Değneğinin (*Keşîde-i Kef*) Üst Satırlara Kaçması:** `ک` (`kef/gâf`) harfinin üst çizgisi (*değnek*) çoğunlukla gövde yazıldıktan sonra ayrı bir yatay çizgi olarak çekilir. Satır araları dar olduğundan, 3–4 satırlık bir kaydın içindeki bütün `ک` harflerinin değnekleri **en üstteki birinci satırın tepesine topluca** paralel yatay çizgiler halinde atılabilir! Değnek noktadan farklı olarak harfin asli parçası sayılır, nadiren ihmal edilir (Fekete s. 41).
 8. **Düzensiz Satır Sonu Hece Bölünmesi:** Klasik Osmanlı imlasında kelime satır sonunda bölünmezken, siyakat defter sütunlarında kelime ortasından bölünüp ikinci yarısı alt satıra yazılabilir (ör. `واروش || کچکمت` = *Varoş-ı Keçkemet*, `انسا || ن`, `یود || ی`; Fekete s. 50).
 
@@ -43,7 +43,7 @@ Görsel karşılaştırma için ilgili levhayı açıp belge kesitiyle yan yana 
 | **Nûn (`ن`)** | Müstakil halde tam kapalı küçük bir **daire (`o`)** şeklini alır! (Hicrî *Ramazân* ayı kısaltması olan `ن` bu yüzden küçük bir halka gibi görünür.) Sonda ise kıvrılmayıp dikey gövdeye paralel yukarı çıkabilir. |
 | **Vâv (`و`)** | **İki farklı kuyruk:** Bağlaç olan *ve* (`و` = "ve") yazılırken kuyruğu **yukarı** şahlanır; kelime içi normal `و` harfinde ise kuyruk hafif **aşağı** iner (Fekete s. 42). |
 | **He (`ه`)** | Müstakil `ه` bazen tek bir **nokta** kadar küçülür, bazen üstü açık yarım daire (`ٮ`) olur. |
-| **Hemze (`ء`)** | Üst üste iki nokta (`:`) veya üst üste iki eğik kısa çizgi (`=`) şeklinde yazılır. |
+| **Hemze (`ء`)** | Üst üste iki nokta (`:`) veya üst üste iki eğik kısa çizgi (`=`) şeklinde yazılır. Satırın en sol ucunda `:` varsa satırlar arası izâfet zinciridir; alt satırın ilk kelimesini tamlayan olarak bağlayın (ör. `بخزانهٔ عامرهٔ || آستانهٔ سعادت`). |
 
 ---
 

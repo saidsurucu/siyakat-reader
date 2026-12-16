@@ -2,7 +2,7 @@
 
 Osmanlı arşiv belgelerindeki **siyakat (siyâkat) yazısını** ve **divan rakamlarını (*erkâm-ı divâniyye*, Unicode `U+1ED00–U+1ED4F`)** okumak, çeviriyazıya aktarmak ve muhasebe/merdiven hesaplarını matematiksel olarak denetlemek için hazırlanmış kapsamlı AI Agent Skill paketi.
 
-Tapu tahrir, rûznâmçe, başmuhâsebe (*merdiven yöntemi*), mevâcib/ulûfe, ehl-i hiref, cizye (1691 öncesi *hâne* ve 1691 sonrası *evrâk* sistemi), avârız, mukâtaa, mâlikâne, eshâm ve evkâf muhasebe defterlerini kapsar. Arap harfli Osmanlıca çıktılarda [osmanlica-transkripsiyon](https://github.com/saidsurucu/osmanlica-transkripsiyon) Unicode standardını uygular.
+Tapu tahrir, rûznâmçe, başmuhâsebe (*merdiven yöntemi*), mevâcib/ulûfe, ehl-i hiref, cizye (1691 öncesi *hâne* ve 1691 sonrası *evrâk* sistemi), avârız, mukâtaa, mâlikâne, eshâm ve evkâf muhasebe defterleri ile tek varaklık BOA *tahvîl, irsâliye, hazine tezkiresi ve ruûs* evrakını kapsar. Arap harfli Osmanlıca çıktılarda [osmanlica-transkripsiyon](https://github.com/saidsurucu/osmanlica-transkripsiyon) Unicode standardını uygular.
 
 ---
 
@@ -14,13 +14,14 @@ siyakat-reader/
 ├── references/
 │   ├── 01_letter_anatomy_and_ligatures.md           # Siyakat harf anatomisi, çakışma tuzakları ve Fekete 1-105 ligatür anahtarı
 │   ├── 02_divan_rakamlari_and_fractions.md          # Divan rakamları, Unicode U+1ED00 tablosu, yüzyıl evrimi ve 96 paydalı kesirler
-│   ├── 03_abbreviations_and_formulas.md             # Rumûzât, Hicrî/Malî takvim, Sıvış yılı, kıst günleri ve kontrol şerhleri
+│   ├── 03_abbreviations_and_formulas.md             # Rumûzât, Hicrî/Malî takvim, Sıvış yılı, kontrol şerhleri ve tek varak tahvîl/tezkire şablonları
 │   └── 04_defter_genres_and_merdiven.md             # Defter türleri, Merdiven yöntemi ve JSON muhasebe denetim şablonları
 ├── resources/
-│   └── plates/                                      # 13 yüksek çözünürlüklü paleografik karşılaştırma levhası (plate_01..13.png)
+│   ├── plates/                                      # 13 yüksek çözünürlüklü paleografik karşılaştırma levhası (plate_01..13.png)
+│   └── siyakat_extended_lexicon.json                # Fekete 1-105 ligatürleri, tezkire şablonları ve Zafer Şık siyakat lügati (toplam 1.360 madde)
 ├── scripts/
 │   ├── siyakat_image_prep.py                        # 16-bit TIFF güvenli okuma, çift varak ayırma, deskew, bleed-through bastırma ve 2.5x kesit
-│   ├── siyakat_lexicon.py                           # Noktasız rasm çözücü, 12 defter türünde rumûzât sözlüğü ve Unicode linter
+│   ├── siyakat_lexicon.py                           # Noktasız rasm çözücü, 1.360 maddelik siyakat sözlüğü (14 belge türü) ve Unicode linter
 │   └── siyakat_math_audit.py                        # Unicode Ottoman Siyaq kodlayıcı/çözücü, rasyonel Merdiven/defter denetçisi ve takvim/ölçü çevirici
 └── tests/
     └── test_siyakat.py                              # Birim ve CLI doğrulama test paketi (unittest)
@@ -53,8 +54,10 @@ python3 scripts/siyakat_image_prep.py belge.tif \
 
 ```bash
 python3 scripts/siyakat_lexicon.py --rasm "حاسل"          # Noktasız siyakat iskeletiyle arama (حاصل)
+python3 scripts/siyakat_lexicon.py --rasm "فرموده"        # Fekete plate_06 ligatür ve tezkire kalıbı eşleşmeleri
 python3 scripts/siyakat_lexicon.py --sigil "ق"            # Tek/çok harfli kısaltmanın defter türlerine göre anlamları
-python3 scripts/siyakat_lexicon.py --genre evkaf          # Defter türüne göre mali klişeler (tahrir, cizye, mevacib, evkaf, kontrol...)
+python3 scripts/siyakat_lexicon.py --genre tezkire        # Tek varak tahvîl, irsâliye, hazine tezkiresi ve ruûs şablonları
+python3 scripts/siyakat_lexicon.py --genre evkaf          # Defter türüne göre mali klişeler (tahrir, cizye, mevacib, evkaf, kontrol, lugat...)
 python3 scripts/siyakat_lexicon.py --lint @transkript.md  # Arapça U+0643/064A/0649/0629 ve Farsça rakam (U+06F0-06F9) denetimi
 ```
 
@@ -130,6 +133,7 @@ Repo klasörünü `.zip` haline getirip **Settings → Capabilities → Skills**
 - Cemal Elitaş, Oktay Güvemli vd., *Osmanlı İmparatorluğu'nda 500 Yıl Boyunca Kullanılan Muhasebe Yöntemi: Merdiven Yöntemi* (2008), Maliye Bakanlığı Yayınları.
 - Anshuman Pandey, *Proposal to Encode Ottoman Siyaq Numbers in Unicode* (`L2/17-348R`) ve Unicode Standardı `U+1ED00–U+1ED4F`.
 - Sakine Akcan Ekici, *Ehl-i Hiref Defterlerini Okuma Notları: Siyakat Yazısı* (2025).
+- Zafer Şık, *Görüntülü Konuşan Kitap: Siyakat Yazısı Videolu Okumalar* (2019/2020) — arşiv belgeleri lügati ve tahvîl/tezkire örnekleri.
 
 ## Lisans
 

@@ -138,10 +138,16 @@ class DatesAndSearch(unittest.TestCase):
                 audit.convert_date(*stamp)
 
     def test_rasm_and_lint(self):
+        self.assertGreaterEqual(len(lex.LEXICON), 1300)
         self.assertFalse(lex.search_lexicon(rasm_q="حاسل", strict=True))
         self.assertEqual(lex.search_lexicon(rasm_q="حاسل")[0]["ottoman"], "حاصل")
         self.assertEqual(lex.search_lexicon(text_q="hasil")[0]["ottoman"], "حاصل")
         self.assertEqual(lex.search_lexicon(sigil_q="ق", genre_q="tahrir")[0]["latin"], "karye")
+        for term in ("فرموده", "اوقاف", "آستانهٔ سعادت", "در باقی", "صرمه‌کش"):
+            self.assertTrue(lex.search_lexicon(rasm_q=term), term)
+        self.assertTrue(lex.search_lexicon(genre_q="tezkire"))
+        all_ottoman = "\n".join(entry["ottoman"] for entry in lex.LEXICON)
+        self.assertTrue(lex.lint_ottoman_unicode(all_ottoman)["passed"])
         self.assertEqual(lex.lint_ottoman_unicode("كی ۴")["violation_count"], 2)
         self.assertTrue(lex.lint_ottoman_unicode("کی ٤")["passed"])
 

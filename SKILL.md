@@ -17,7 +17,7 @@ description: >-
 |---|---|
 | Harf biçimi, bitişme, harf ve rakam ayrımı | [Harfler ve Fekete dizini](references/01_letter_anatomy_and_ligatures.md) · Levha 01–06, 11–12 |
 | Rakam dizilişi, Unicode, kesir, benzer şekiller | [Divan rakamları](references/02_divan_rakamlari_and_fractions.md) · Levha 07–09, 11 |
-| Kısaltma, ay, kıst, tarih ve iptal şerhi | [Rumuzlar ve takvim](references/03_abbreviations_and_formulas.md) |
+| Kısaltma, ay, kıst, tarih, iptal şerhi ve tek varak tahvîl/tezkire şablonları | [Rumuzlar, takvim ve tezkire şablonları](references/03_abbreviations_and_formulas.md) |
 | Defter düzeni, vergi, ücret, hesap türleri ve JSON girdileri | [Defter türleri ve denetim örnekleri](references/04_defter_genres_and_merdiven.md) · Levha 10, 12–13 |
 
 İlgili başlıktaki levhayı bir görsel görüntüleyiciyle aç. Önce aynı kâtibin açık örneklerini ara. Sonra levhadaki harf, rakam veya örnek numarasıyla karşılaştır. Yalnız inceleyebildiğin levha ve hücreye atıf yap.
@@ -26,7 +26,7 @@ Komutları bu `SKILL.md` dosyasının bulunduğu dizinde çalıştır. Belge ve 
 
 ## Belgeyi konumlandır
 
-- Özgün renkli görüntüyü koru. Başlık, satır ve sütun sınırları, derkenâr, mühür, terkin, alt toplam ve devir işaretlerini ayır. Tek işaret için çevresindeki satırın bir bölümünü de incele.
+- Özgün renkli görüntüyü koru; sert kontrast artışı bitişik siyakat harflerini birbirine yapıştırabileceği için kesitleri daima **ham (kontrastsız) yakın büyütmeyle** birlikte incele. Başlık, satır ve sütun sınırları, derkenâr, mühür, terkin, alt toplam ve devir işaretlerini ayır. Varak köşelerindeki (özellikle sağ alt köşedeki) kavisli kalem şerhleri sayfaya **baş aşağı (`180°` ters)** atılmış olabilir; okumadan önce `180°` döndürüp kalem çekiş yönünü kontrol et (`مقابله شد / صح`). Tek işaret için çevresindeki satırın bir bölümünü de incele.
 - Çift sayfada genellikle önce sağ, sonra sol sayfayı izle. Dosya adlarındaki `sag_varak_b` ve `sol_varak_a` birer çalışma etiketidir. Gerçek varak numarası ve yüzü için numaralamayı ve metin devamını kontrol et.
 - Sıkışık sayfayı örtüşen şeritlerde oku. Örtüşmedeki satırları bir kez say. Çok sütunlu sayfalarda `--mode columns --columns 3` gibi bir seçimle sağdan sola ilerle.
 - `--page` PDF sayfasını veya TIFF karesini **sıfırdan** sayar. Aşağıdaki örneklerde `BELGE` kaynak dosyanın tam yolu, `CIKTI` bu çalışma için ayrı bir klasördür.
@@ -42,13 +42,19 @@ Tek sayfada iki komuttan da `--split-spread` seçeneğini kaldır. Cilt kesimini
 
 ## Satırı ve hesabı oku
 
-1. Başlığa ve satır düzenine göre defter türünü geçici olarak belirle. Bir sayfada farklı kayıt türleri, takvimler ve birimler bulunabilir. Terim veya hesap düzene uymuyorsa ilk sınıflandırmayı yeniden değerlendir.
-2. Noktalar düşebilir, normalde birleşmeyen harfler bitişebilir. Kelime iskeletini (*rasm*), kalıp ibareyi ve rumuzun konumunu birlikte incele. `--strict` ile başla, gerekirse kaldırıp benzer adaylara bak. Noktasız kişi ve yer adlarını kesinleştirme. `مزبور` gibi göndermeleri metinde koru, açıklamada dayanağı varsa `[= yukarıda geçen …]` biçiminde çöz.
+1. Başlığa ve satır düzenine göre belge/defter türünü geçici olarak belirle. Tek varak ortasında 2–6 satırlık müstakil kayıtlarda (`تحویل`, irsâliye, hazine tezkiresi, ruûs) önce `--genre tezkire` şablonlarını kontrol et. Bir sayfada farklı kayıt türleri, takvimler ve birimler bulunabilir. Terim veya hesap düzene uymuyorsa ilk sınıflandırmayı yeniden değerlendir.
+2. Noktalar düşebilir, normalde birleşmeyen harfler bitişebilir. Kelime iskeletini (*rasm*), kalıp ibareyi ve rumuzun konumunu birlikte incele:
+   - **İlk kelimeye körlemesine kilitlenme:** Çift kanatlı `تحویل` başlığının hemen altına sıkışan ilk ibarede tek bir özel ad/kelime tahminine (`اهالیٔ` vb.) saplanıp tüm satırı ona göre kurgulama; önce `ع اقچه =` (`عن اقچهٔ ...`), `عن مال / عن جزیهٔ ...` ve `[Şahıs adı + unvan]` kalıplarını görsel olarak karşılaştır.
+   - **Geriye dönen yatay keşîdeler ve satır sonu izâfeti (`:`):** `ب، س، ف، ق، ک، ن، ی` harflerinin sola düz uzanan yatay kuyruklarını üstüne geri dönülerek yazılmış sonraki kelimeden ayır (`اوقاف` kuyruğu üstünde `صرمه`, `مصطفی` kuyruğu üstünde `در باقی` ve `این قدر`). Satır en sol uçta `:` veya `=` (izâfet hemzesi) ile bitiyorsa alt satırın ilk kelimesini doğrudan tamlayan olarak bağla (`بخزانهٔ عامرهٔ || آستانهٔ سعادت`).
+   - **Üstten örten `سنه` çizgisi:** Yıl rakamından önceki yatay `سنه` keşîdesinin altında iki küçük harf varsa `فی <gün> <ay>` yanında `در` (`الواقع در سنه ...`) ihtimalini de sına.
+   - `--rasm` aramasında gerekirse `--strict` ile başla, ardından gevşek (*loose*) adaylara ve Fekete `plate_06` (1–105) hücrelerine bak. Noktasız kişi ve yer adlarını kesinleştirme. `مزبور` gibi göndermeleri metinde koru, açıklamada dayanağı varsa `[= yukarıda geçen …]` biçiminde çöz.
 3. **Kalemleri toplamadan önce** yazılı `اصل مال`, `یکون`, `منها` ve `الباقی` tutarlarını bağımsız kaydet. Belirsiz, çok basamaklı veya kritik rakamları yakın kesitte kontrol et. Sıfır işareti bulunmayan divan rakamlarını aynı sayfadaki `٠١٢٣٤٥٦٧٨٩` dizisinden ayır.
 4. Miktarı, fiyatı, tutarı ve para birimini ayrı tut. Kileyi akçeye ekleme. Sikke dökümünü ikinci kez toplama. Açıkça iptal edilen, mükerrer veya hâric-i yekûn kalemini `"include": false` ile dışarıda bırak ve sebebini sakla. Okunamayan tutara sıfır verme.
 5. Fark çıkarsa önce kapsam, devir, düşümler, birim, kur ve kesirleri, ardından `60/80`, `600/800`, `7/9` ve `4/6` gibi benzer şekilleri yeniden incele. İlk okumayı koru. Düzeltme yaparsan görsel dayanağını göster. Sebebi kanıtlanamayan farkı açık bırak.
 
 ```bash
+python3 scripts/siyakat_lexicon.py --rasm "فرموده"
+python3 scripts/siyakat_lexicon.py --genre tezkire
 python3 scripts/siyakat_lexicon.py --rasm "حاصل" --strict
 python3 scripts/siyakat_lexicon.py --sigil "ق" --genre tahrir
 python3 scripts/siyakat_math_audit.py date 1300 3 31 --calendar mali
