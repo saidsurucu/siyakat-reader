@@ -1,0 +1,65 @@
+---
+name: siyakat-paleography
+description: >-
+  Osmanlı siyakat (siyâkat) yazısını ve divan rakamlarını (erkâm-ı divâniyye,
+  Ottoman Siyaq Numbers) oku, çeviriyazıya aktar ve hesaplarını denetle.
+  Siyakatli arşiv belgeleri, tahrir, mevâcib, cizye, avârız, evkâf ve maliye
+  defterlerinde harf, rumuz, tutar, tarih veya merdiven hesabı çözümlerken kullan.
+---
+
+# Osmanlı siyakatı ve divan rakamları
+
+İstenen satır, işaret veya hesapla başla. Tam defter incelemesinde aşağıdaki adımları birleştir. Okuma için görüntü yoksa mevcut transkripsiyonu ya da hesabı inceleyebilir, görsel doğrulama için gereken sayfa veya kesiti belirtebilirsin. Sözlük eşleşmesini ve hesap tutarlılığını tek başına okuma kanıtı sayma.
+
+## Kaynak seçimi
+
+| İhtiyaç | Başvuru |
+|---|---|
+| Harf biçimi, bitişme, harf ve rakam ayrımı | [Harfler ve Fekete dizini](references/01_letter_anatomy_and_ligatures.md) · Levha 01–06, 11–12 |
+| Rakam dizilişi, Unicode, kesir, benzer şekiller | [Divan rakamları](references/02_divan_rakamlari_and_fractions.md) · Levha 07–09, 11 |
+| Kısaltma, ay, kıst, tarih ve iptal şerhi | [Rumuzlar ve takvim](references/03_abbreviations_and_formulas.md) |
+| Defter düzeni, vergi, ücret, hesap türleri ve JSON girdileri | [Defter türleri ve denetim örnekleri](references/04_defter_genres_and_merdiven.md) · Levha 10, 12–13 |
+
+İlgili başlıktaki levhayı bir görsel görüntüleyiciyle aç. Önce aynı kâtibin açık örneklerini ara. Sonra levhadaki harf, rakam veya örnek numarasıyla karşılaştır. Yalnız inceleyebildiğin levha ve hücreye atıf yap.
+
+Komutları bu `SKILL.md` dosyasının bulunduğu dizinde çalıştır. Belge ve çıktı için mutlak yollar kullan. Sözlük ve hesap aracı Python 3.9+ ile çalışır. Görüntü aracı için güncel Pillow, PDF için ayrıca PyMuPDF gerekir. Gerekirse görüntü komutlarında `python3` yerine `uv run --isolated --no-project --with pillow --with pymupdf python` kullan. Araç çalışmazsa hangi denetimin yapılamadığını belirt.
+
+## Belgeyi konumlandır
+
+- Özgün renkli görüntüyü koru. Başlık, satır ve sütun sınırları, derkenâr, mühür, terkin, alt toplam ve devir işaretlerini ayır. Tek işaret için çevresindeki satırın bir bölümünü de incele.
+- Çift sayfada genellikle önce sağ, sonra sol sayfayı izle. Dosya adlarındaki `sag_varak_b` ve `sol_varak_a` birer çalışma etiketidir. Gerçek varak numarası ve yüzü için numaralamayı ve metin devamını kontrol et.
+- Sıkışık sayfayı örtüşen şeritlerde oku. Örtüşmedeki satırları bir kez say. Çok sütunlu sayfalarda `--mode columns --columns 3` gibi bir seçimle sağdan sola ilerle.
+- `--page` PDF sayfasını veya TIFF karesini **sıfırdan** sayar. Aşağıdaki örneklerde `BELGE` kaynak dosyanın tam yolu, `CIKTI` bu çalışma için ayrı bir klasördür.
+
+```bash
+python3 scripts/siyakat_image_prep.py "$BELGE" --out-dir "$CIKTI" \
+  --page 0 --split-spread both --deskew --mode all --strips 5 --overlap 0.15
+python3 scripts/siyakat_image_prep.py "$BELGE" --out-dir "$CIKTI" \
+  --page 0 --split-spread right --deskew --mode crop --box "55,30,95,48" --upscale 2.5
+```
+
+Tek sayfada iki komuttan da `--split-spread` seçeneğini kaldır. Cilt kesimini kontrol et, yanlışsa iki komutta da örneğin `--gutter-pct 51.5` ile düzelt. `--box` yüzdeleri seçili ve düzeltilmiş sayfanın sol üstünden sağa ve aşağıya ölçülür. Genel görünüm ve kesitte sayfa, taraf, kesim, DPI ve eğim ayarlarını aynı tut. Kritik okumada bunları ve kutu koordinatlarını kaydet. `--channel red --bg-normalize` arka yüz izini azaltabilir, kırmızı şerhleri de silebilir. Özgün renklerle karşılaştır.
+
+## Satırı ve hesabı oku
+
+1. Başlığa ve satır düzenine göre defter türünü geçici olarak belirle. Bir sayfada farklı kayıt türleri, takvimler ve birimler bulunabilir. Terim veya hesap düzene uymuyorsa ilk sınıflandırmayı yeniden değerlendir.
+2. Noktalar düşebilir, normalde birleşmeyen harfler bitişebilir. Kelime iskeletini (*rasm*), kalıp ibareyi ve rumuzun konumunu birlikte incele. `--strict` ile başla, gerekirse kaldırıp benzer adaylara bak. Noktasız kişi ve yer adlarını kesinleştirme. `مزبور` gibi göndermeleri metinde koru, açıklamada dayanağı varsa `[= yukarıda geçen …]` biçiminde çöz.
+3. **Kalemleri toplamadan önce** yazılı `اصل مال`, `یکون`, `منها` ve `الباقی` tutarlarını bağımsız kaydet. Belirsiz, çok basamaklı veya kritik rakamları yakın kesitte kontrol et. Sıfır işareti bulunmayan divan rakamlarını aynı sayfadaki `٠١٢٣٤٥٦٧٨٩` dizisinden ayır.
+4. Miktarı, fiyatı, tutarı ve para birimini ayrı tut. Kileyi akçeye ekleme. Sikke dökümünü ikinci kez toplama. Açıkça iptal edilen, mükerrer veya hâric-i yekûn kalemini `"include": false` ile dışarıda bırak ve sebebini sakla. Okunamayan tutara sıfır verme.
+5. Fark çıkarsa önce kapsam, devir, düşümler, birim, kur ve kesirleri, ardından `60/80`, `600/800`, `7/9` ve `4/6` gibi benzer şekilleri yeniden incele. İlk okumayı koru. Düzeltme yaparsan görsel dayanağını göster. Sebebi kanıtlanamayan farkı açık bırak.
+
+```bash
+python3 scripts/siyakat_lexicon.py --rasm "حاصل" --strict
+python3 scripts/siyakat_lexicon.py --sigil "ق" --genre tahrir
+python3 scripts/siyakat_math_audit.py date 1300 3 31 --calendar mali
+python3 scripts/siyakat_math_audit.py encode "28560+1/2"
+python3 scripts/siyakat_math_audit.py audit '{"type":"merdiven","stated_total":"100+1/3","items":[{"stated":67},{"stated":"33+32/96"},{"label":"Terkîn","stated":500,"include":false}]}'
+```
+
+## Sonucu sun
+
+Kullanıcının istediği dili, yazı sistemini ve kapsamı izle. Tam sayfa için künye ve yer bilgisi, satır sırasıyla aktarım, varsa hesap karşılaştırması ve tereddütlü okumaları ver. Belirsiz noktada satırı veya kesiti, güven gerekçesini ve desteklenen alternatifleri belirt.
+
+- `[okundu]` görüntüde seçilen veriyi, `[çıkarım]` hesap veya bağlamdan elde edilen sonucu, `[varsayım]` sınanacak öneriyi gösterir. Okunamayan yeri `[?]` bırak. Hesapla bulunan tutarı diplomatik metne ekleme.
+- Osmanlıca metinde kef `ک`, ye `ی`, gâf `گ`, he `ه`, izafet `هٔ` (U+0647 ve U+0654), gerekli yerlerde ZWNJ (U+200C) ve olağan rakamlar için `٠١٢٣٤٥٦٧٨٩` kullan. Siyakat işaretlerini, doğrudan Arapça alıntıları ve kullanıcının özel çevriyazı tercihlerini koru.
+- Arap harfli aktarımı `python3 scripts/siyakat_lexicon.py --lint "@/tam/yol/metin.txt"` ile denetle. Uyarıları kaynakla karşılaştır. Bu denetim seçili kod noktalarını tarar, imlayı ve okumanın doğruluğunu ayrıca incele.
