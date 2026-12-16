@@ -739,42 +739,28 @@
     "ottoman": "عن اقچهٔ",
     "latin": "'an-akçe-i ...",
     "genre": "tezkire",
-    "meaning": "Tahvîl/irsâliye başlığının (`تحویل`) hemen altına sıkışık `ع اقچه =` biçiminde yazılan '... akçesinden' giriş kalıbı (`اهالیٔ` ile karıştırmayın!)."
-  },
-  {
-    "sigil": "",
-    "ottoman": "عن اقچهٔ وقف مرتزقه‌گان اوقاف",
-    "latin": "'an-akçe-i vakf-ı mürtezikagân-ı evkâf-ı ...",
-    "genre": "tezkire",
-    "meaning": "Vakıf mürtezikası (görevlileri) akçesinden hazineye intikal eden bakiye tahvîl kalıbı."
+    "meaning": "Tahvîl/irsâliye başlığının (`تحویل`) hemen altına sıkışık `ع اقچه =` biçiminde yazılan '... akçesinden' giriş kalıbı."
   },
   {
     "sigil": "",
     "ottoman": "صرمه‌کش / سیمکش",
     "latin": "sırma-keş / sîm-keş",
     "genre": "ehli_hiref",
-    "meaning": "Altın ve gümüş tel çeken sırmacı üstadı veya esnafı (`صرمه‌کش مصطفی`, `سیمکش‌خانه`)."
+    "meaning": "Altın ve gümüş tel çeken sırmacı üstadı veya esnafı (`سیمکش‌خانه`)."
   },
   {
     "sigil": "",
     "ottoman": "در باقی",
     "latin": "der-bâkî",
     "genre": "tezkire",
-    "meaning": "'Bakiyesinde / zimmet bakiyesinden olarak' (çoğunlukla önceki ismin yatay `ی` keşîdesi üstüne `د ر با قی` biçiminde yazılır)."
-  },
-  {
-    "sigil": "",
-    "ottoman": "این قدر مبلغ تسلیم بخزانهٔ عامرهٔ آستانهٔ سعادت شده فرموده",
-    "latin": "în kadar meblağ teslîm be-Hizâne-i Âmire-i Âsitâne-i Sa'âdet şüde fermûde",
-    "genre": "tezkire",
-    "meaning": "Tek varaklık tahvîl/teslîm tezkiresi ana hükmü: 'Aşağıda yazılı bu kadar meblağın İstanbul Merkez Hazinesi'ne (Hizâne-i Âmire-i Âsitâne-i Sa'âdet) teslim edilmesi buyruldu.'"
+    "meaning": "'Bakiyesinde / zimmet bakiyesinden olarak'."
   },
   {
     "sigil": "",
     "ottoman": "آستانهٔ سعادت",
     "latin": "Âsitâne-i Sa'âdet",
     "genre": "tezkire",
-    "meaning": "İstanbul / Payitaht (`خزانهٔ عامرهٔ آستانهٔ سعادت` tamlamasında satır sonundaki `عامرهٔ` izâfet hemzesinden sonra 3. satır başında gelir)."
+    "meaning": "İstanbul / Payitaht."
   },
   {
     "sigil": "",
@@ -2997,7 +2983,7 @@
   },
   {
     "sigil": "",
-    "ottoman": "از عن سبب کی",
+    "ottoman": "از آن سبب کی",
     "latin": "ez an sebeb ki",
     "genre": "lugat",
     "meaning": "o sebebden ki"
@@ -3011,7 +2997,7 @@
   },
   {
     "sigil": "",
-    "ottoman": "از عن سبب",
+    "ottoman": "از آن سبب",
     "latin": "ez-ân sebeb",
     "genre": "lugat",
     "meaning": "O sebepten."
@@ -3025,7 +3011,7 @@
   },
   {
     "sigil": "",
-    "ottoman": "از عن سبب",
+    "ottoman": "از آن سبب",
     "latin": "ez-ân-sebeb",
     "genre": "lugat",
     "meaning": "O sebepten."

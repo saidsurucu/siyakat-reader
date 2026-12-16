@@ -143,9 +143,14 @@ class DatesAndSearch(unittest.TestCase):
         self.assertEqual(lex.search_lexicon(rasm_q="حاسل")[0]["ottoman"], "حاصل")
         self.assertEqual(lex.search_lexicon(text_q="hasil")[0]["ottoman"], "حاصل")
         self.assertEqual(lex.search_lexicon(sigil_q="ق", genre_q="tahrir")[0]["latin"], "karye")
-        for term in ("فرموده", "اوقاف", "آستانهٔ سعادت", "در باقی", "صرمه‌کش"):
+        for term in ("فرموده", "اوقاف", "عن تحویل", "تذکرهٔ خزینه"):
             self.assertTrue(lex.search_lexicon(rasm_q=term), term)
         self.assertTrue(lex.search_lexicon(genre_q="tezkire"))
+        self.assertFalse(lex.search_lexicon(rasm_q="از عن سبب", strict=True))
+        self.assertEqual(lex.search_lexicon(text_q="narh")[0]["ottoman"], "اسعار")
+        readme = (ROOT / "README.md").read_text(encoding="utf8")
+        sample = re.search(r'audit\.py decode "([^"]+)"', readme).group(1)
+        self.assertEqual(audit.decode_siyaq(sample)["exact_fraction"], "57121/2")
         all_ottoman = "\n".join(entry["ottoman"] for entry in lex.LEXICON)
         self.assertTrue(lex.lint_ottoman_unicode(all_ottoman)["passed"])
         self.assertEqual(lex.lint_ottoman_unicode("كی ۴")["violation_count"], 2)
@@ -178,4 +183,31 @@ class Scans(unittest.TestCase):
             self.assertEqual(result["size"], [100, 180])
             columns = prep.make_columns(first, tmp, "check", 2, 0)["columns"]
             self.assertEqual(columns[0]["x_pct"], [50, 100])
+
+    def test_raw_and_rotate(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "scan.png"
+            scan = Image.new("RGB", (100, 60), (200, 180, 150))
+            scan.putpixel((0, 0), (10, 20, 30))
+            scan.save(path)
+            script = str(ROOT / "scripts/siyakat_image_prep.py")
+            base = [sys.executable, "-B", script, str(path), "--out-dir", tmp, "--mode", "crop",
+                    "--box", "0,0,50,50", "--upscale", "1", "--raw"]
+            report = json.loads(subprocess.run(base + ["--rotate", "180"], text=True, capture_output=True,
+                                               check=True).stdout)
+            crop = report["folios"][0]["outputs"][0]
+            self.assertIn("_raw_rot180_", crop["output"])
+            with Image.open(crop["output"]) as out:
+                # Colours are untouched and the top-left pixel moves to the bottom-right.
+                self.assertEqual(out.size, (50, 30))
+                self.assertEqual(out.getpixel((49, 29)), (10, 20, 30))
+                self.assertEqual(out.getpixel((0, 0)), (200, 180, 150))
+            quarter = json.loads(subprocess.run(base[:6] + ["--mode", "overview", "--raw", "--rotate", "90"],
+                                                text=True, capture_output=True, check=True).stdout)
+            self.assertEqual(quarter["folios"][0]["size"], [60, 100])
+            clash = subprocess.run(base + ["--channel", "red"], text=True, capture_output=True)
+            self.assertEqual(clash.returncode, 2)
+        self.assertEqual(prep.rotate_clockwise(Image.new("L", (4, 2)), 90).size, (2, 4))
+        with self.assertRaises(ValueError):
+            prep.rotate_clockwise(Image.new("L", (4, 2)), 45)
 

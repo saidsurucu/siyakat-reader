@@ -108,27 +108,25 @@ Siyakat metinlerinde bir kez yazılan şahıs, köy veya vakıf adı alt satırl
 
 ## 5. Tek Varaklık BOA Maliye Evrakı: Tahvîl, İrsâliye, Hazine Tezkiresi ve Ruûs Şablonları (`--genre tezkire`)
 
-Çok sütunlu defterlerden farklı olarak müstakil bir varak ortasına 2–6 satır halinde yazılan BOA tahvîl, irsâliye, mahsup makbuzu ve ruûs kayıtları şu sabit diplomatik iskeletleri izler:
+Çok sütunlu defterlerden farklı olarak müstakil bir varak ortasına 2–6 satır halinde yazılan BOA tahvîl, irsâliye, mahsup makbuzu ve ruûs kayıtlarında şu düzenler görülür. Buradaki kalıplar okuma adayıdır. Her kelimeyi belgedeki çizgiyle ayrıca doğrulayın.
 
-1. **Çift Kanatlı `تحویل` Başlığı ve İlk Kelime Tuzağı (`ع اقچهٔ` vs Şahıs Adı):**
+1. **Çift Kanatlı `تحویل` Başlığı ve İlk Kelime Tuzağı:**
    - Yalnız hazineye gelir/bakiye girişini bildiren evrak sağ üstte **`[عن] تحویل`** (*[an-] tahvîl-i*) başlığıyla açılır; `یـل` uzantısı orta tepede kırılıp bütün ilk satırın üstünü örten çift kanatlı uzun bir keşîde (`︶︿︶`) oluşturur.
    - **`تحویل` gövdesinin hemen altına sıkışan ilk ibareyi tek tahmine kilitlemeyin!** Bu dar alanda en sık şu iki kalıptan biri bulunur:
-     - **`ع اقچه =` (`عن اقچهٔ ...`)**: Ör. `عن اقچهٔ وقف مرتزقه‌گان اوقاف صرمه‌کش مصطفی`, `عن اقچهٔ جزیهٔ گبران ادرنه و توابعها`, `عن اقچهٔ مقاطعهٔ ...` (`تحویل` altındaki sıkışık `ع اقچه =` dikey çekişlerini `اهالیٔ` ile karıştırmayın!).
+     - **`ع اقچه =` (`عن اقچهٔ ...`)**: Ör. `عن اقچهٔ جزیهٔ گبران ادرنه و توابعها`, `عن اقچهٔ مقاطعهٔ ...`.
      - **`[Şahıs Adı + Unvan]`**: Ör. `احمد اغا محصل جزیهٔ گبران سلانیک`, `حسن اغا سرغلام باقی امین گمرک ...`.
-2. **Hazineye Teslim / Bakiye Tahvîl Şablonu ve Satır Sonu İzâfet (`:`) Zinciri:**
-   - Standart cümle iskeleti:
-     > `تحویل — عن اقچهٔ [Gelir/Vakıf Kaynağı] در باقی این قدر مبلغ تسلیم بخزانهٔ عامرهٔ آستانهٔ سعادت شده فرموده الواقع در سنه [Yıl]`
-   - **Geriye Dönen Keşîde Üstü İstifler:** `اوقاف` kelimesinin `ف` kuyruğu veya `مصطفی` kelimesinin `ی` kuyruğu sola düz yatay çizgi halinde uzatılır; kâtip bu çizginin üstüne geri dönerek tamlamanın devamını (`صرمه‌کش`, `در باقی`, `این قدر مبلغ تسلیم`) yazar.
-   - **Satır Sonu İzâfet (`:` / `=`) Kuralı:** Satır en sol uçta üst üste iki nokta (`:`) ile bitiyorsa (ör. 2. satır sonunda `بخزانهٔ عامرهٔ`), bir sonraki satırın ilk kelimesi mutlaka bu izâfetin tamlayanıdır: merkez hazinesi için **`آستانهٔ سعادت`** (*Hizâne-i Âmire-i Âsitâne-i Sa'âdet*), taşra hazinesi için **`ولایت / قلعهٔ ...`** (*Hizâne-i Âmire-i Vilâyet-i ...*) adaylarını ilk sırada sınayın.
-   - **Boş *Bâriz* Durumu:** Metinde `این قدر مبلغ` (*"aşağıda yazılı bu kadar meblağ"*) geçtiği halde alt boşlukta Divan veya Arap-Hint rakamı yoksa belge tutarı henüz işlenmemiş kalem sureti/müsveddesidir; metne tahmini sayı eklemeyin.
+2. **Satır Düzeni ve Satır Sonu İzâfet (`:`) Zinciri:**
+   - **Geriye Dönen Keşîde Üstü İstifler:** Bir kelimenin son harfi sola düz yatay çizgi halinde uzatılır; kâtip bu çizginin üstüne geri dönerek tamlamanın veya cümlenin devamını yazar. Çizginin üstündeki kelimeleri alttaki kelimenin parçası saymayın.
+   - **Satır Sonu İzâfet (`:` / `=`) Kuralı:** Satır en sol uçta üst üste iki nokta (`:`) ile bitiyorsa bir sonraki satırın ilk kelimesi bu izâfetin tamlayanıdır. Hazine adından sonra merkez ve taşra hazinesi adaylarını birlikte sınayın.
+   - **Boş *Bâriz* Durumu:** Metinde tutara gönderme yapıldığı halde alt boşlukta Divan veya Arap-Hint rakamı yoksa belge tutarı henüz işlenmemiş kalem sureti/müsveddesi olabilir; metne tahmini sayı eklemeyin.
 3. **Mahsup ve Başmuhasebe Hazine Tezkiresi Şablonu:**
    - Taşrada yerinde sarf edilip hazinece hem gelir hem gider kaydedilen mahsup makbuzlarında standart kapanış:
      > `... تسلیم کرده و خزانهٔ عامره ایراد و مصرف عن محاسبهٔ اول تذکرهٔ خزانه نوشته برموجب امر شریف المؤرخ فی [Tarih] و حجت ظهریهٔ مولانا [Kadı Adı] قاضیٔ [Kaza] و درکنار قلم محاسبهٔ اول و با فرمان شریف`
 4. **Üstten Örten `سنه` Keşîdesi (`در سنه` vs `فی <gün> <ay> سنه`):**
-   - XVII–XVIII. yy. tezkirelerinde tarih sonundaki **`سنه`** kelimesi çoğu kez sola düz yatay bir çizgi halinde çekilip sol uçta aşağı çengellenir ve Hicrî yıl (`١١٠٠`, `١١٠٤`) sol uca yazılır.
-   - Bu yatay `سنه` çizgisinin hemen altında iki küçük harf varsa önce **`در`** (`الواقع در سنه ١١٠٠` — gün/ay belirtilmeyen yıl kaydı) olup olmadığını, önünde `فی` varsa **`<gün> <ay rumuzu>`** (`الواقع فی ٨ ج سنه ١١٠٤`) olup olmadığını birlikte kontrol edin.
-5. **Sağ Alt Köşedeki Ters (`180°` Baş Aşağı) `مقابله شد / صح` Kilidi:**
-   - Tek varaklık tahvîl ve tezkirelerin sağ alt köşesindeki kavisli imza/şerh çoğu kez sayfaya **baş aşağı (`180°` ters)** atılır. Kesiti okumadan önce **`180°` döndürün**: üstte sağdan sola **`مقابله شد`**, altında kuyruğu geniş bir oval çizip sağdan sola kalın düz çizgi halinde yazının üstünden geçen **`صح`** tasdik kilidi yer alır.
+   - XVII–XVIII. yy. tezkirelerinde tarih sonundaki **`سنه`** kelimesi çoğu kez sola düz yatay bir çizgi halinde çekilip sol uçta aşağı çengellenir ve Hicrî yıl sol uca yazılır.
+   - Bu yatay `سنه` çizgisinin hemen altında iki küçük harf varsa **`در`** (gün/ay belirtilmeyen yıl kaydı) ile önünde `فی` bulunan **`<gün> <ay rumuzu>`** ihtimallerini birlikte kontrol edin.
+5. **Ters Yazılmış Kenar ve Köşe Şerhleri:**
+   - Tek varaklık evrakın kenar ve köşelerindeki imza/şerhler sayfaya yan veya baş aşağı atılmış olabilir. Kesiti okumadan önce döndürün (`--rotate`) ve 2. bölümdeki kontrol işaretleri tablosundaki adaylarla karşılaştırın.
 6. **Vakıf Cihet ve Ruûs Kayıt Şablonları:**
    - `قید شده — مجدداً از آن سبب که برای توجیه ... با عرض ... و رؤوس همایون` (*Kayd şüde: müceddeden ez-ân sebeb ki...*, Yazır 1983 s. 156).
    - `برات جدید ستاده به نام ... بر وجه مشروطه آمد با عرض ...` (*Berât-ı cedîd sitâde be-nâm-ı...*, Yazır 1983 s. 157).

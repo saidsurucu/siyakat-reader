@@ -18,10 +18,10 @@ siyakat-reader/
 │   └── 04_defter_genres_and_merdiven.md             # Defter türleri, Merdiven yöntemi ve JSON muhasebe denetim şablonları
 ├── resources/
 │   ├── plates/                                      # 13 yüksek çözünürlüklü paleografik karşılaştırma levhası (plate_01..13.png)
-│   └── siyakat_extended_lexicon.json                # Fekete 1-105 ligatürleri, tezkire şablonları ve Zafer Şık siyakat lügati (toplam 1.360 madde)
+│   └── siyakat_extended_lexicon.json                # Fekete 1-105 ligatürleri, tezkire şablonları ve Zafer Şık siyakat lügati (toplam 1.358 madde)
 ├── scripts/
-│   ├── siyakat_image_prep.py                        # 16-bit TIFF güvenli okuma, çift varak ayırma, deskew, bleed-through bastırma ve 2.5x kesit
-│   ├── siyakat_lexicon.py                           # Noktasız rasm çözücü, 1.360 maddelik siyakat sözlüğü (14 belge türü) ve Unicode linter
+│   ├── siyakat_image_prep.py                        # 16-bit TIFF güvenli okuma, çift varak ayırma, deskew, bleed-through bastırma, ham (--raw) ve döndürülmüş (--rotate) 2.5x kesit
+│   ├── siyakat_lexicon.py                           # Noktasız rasm çözücü, 1.358 maddelik siyakat sözlüğü (14 belge türü) ve Unicode linter
 │   └── siyakat_math_audit.py                        # Unicode Ottoman Siyaq kodlayıcı/çözücü, rasyonel Merdiven/defter denetçisi ve takvim/ölçü çevirici
 └── tests/
     └── test_siyakat.py                              # Birim ve CLI doğrulama test paketi (unittest)
@@ -48,6 +48,10 @@ uv run --isolated --no-project --with pillow --with pymupdf python \
 # Şüpheli bir Divan rakamı veya yekûn satırı için 2.5x büyütülmüş kesit:
 python3 scripts/siyakat_image_prep.py belge.tif \
   --out-dir /tmp/siyakat_out --mode crop --box "55,30,95,48" --upscale 2.5
+
+# Aynı kesitin özgün renkli (kontrast ve keskinlik uygulanmamış) hâli; baş aşağı şerh için 180° çevrilmiş:
+python3 scripts/siyakat_image_prep.py belge.tif \
+  --out-dir /tmp/siyakat_out --mode crop --box "70,82,98,98" --upscale 2.5 --raw --rotate 180
 ```
 
 ### 2. Noktasız İskelet (*Rasm*) Çözücü, Rumûzât Sözlüğü ve Unicode Linter (`siyakat_lexicon.py`)
@@ -56,6 +60,7 @@ python3 scripts/siyakat_image_prep.py belge.tif \
 python3 scripts/siyakat_lexicon.py --rasm "حاسل"          # Noktasız siyakat iskeletiyle arama (حاصل)
 python3 scripts/siyakat_lexicon.py --rasm "فرموده"        # Fekete plate_06 ligatür ve tezkire kalıbı eşleşmeleri
 python3 scripts/siyakat_lexicon.py --sigil "ق"            # Tek/çok harfli kısaltmanın defter türlerine göre anlamları
+python3 scripts/siyakat_lexicon.py --query "narh"         # Latin harfli okunuş ve anlam alanlarında anahtar kelime araması
 python3 scripts/siyakat_lexicon.py --genre tezkire        # Tek varak tahvîl, irsâliye, hazine tezkiresi ve ruûs şablonları
 python3 scripts/siyakat_lexicon.py --genre evkaf          # Defter türüne göre mali klişeler (tahrir, cizye, mevacib, evkaf, kontrol, lugat...)
 python3 scripts/siyakat_lexicon.py --lint @transkript.md  # Arapça U+0643/064A/0649/0629 ve Farsça rakam (U+06F0-06F9) denetimi
@@ -68,7 +73,7 @@ Tam rasyonel (`fractions.Fraction`) aritmetikle `merdiven`, `tahrir`, `evkaf`, `
 ```bash
 # Sayı/kesir <-> Unicode Ottoman Siyaq (U+1ED00..U+1ED4F) dönüşümü
 python3 scripts/siyakat_math_audit.py encode "28560+1/2"
-python3 scripts/siyakat_math_audit.py decode "𞴵𞴦𞴗𞴐𞴼"
+python3 scripts/siyakat_math_audit.py decode "𞴵𞴦𞴗𞴏𞴼"
 
 # Hicrî ve Rûmî/Malî (1 Mart yılbaşı, Sıvış yılları ve 1333 Takvim-i Garbî geçişi) tarih dönüşümü
 python3 scripts/siyakat_math_audit.py date 1300 3 31 --calendar mali

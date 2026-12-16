@@ -799,7 +799,7 @@ def main():
 
     p_dt = sub.add_parser("date", help="Convert Hijri or Malî/Rûmî date to Gregorian & check Sıvış/Kıst")
     p_dt.add_argument("year", type=int)
-    p_dt.add_argument("month", type=int, nargs="?", help="1=January, 3=March. Omit for the start of the year.")
+    p_dt.add_argument("month", type=int, nargs="?", help="Hijri: 1=Muharrem..12=Zilhicce. Mali: 1=January, 3=March. Omit for the start of the year.")
     p_dt.add_argument("day", type=int, nargs="?", help="Omit for the start of the month.")
     p_dt.add_argument("--calendar", choices=["hijri", "mali"], default="hijri")
 

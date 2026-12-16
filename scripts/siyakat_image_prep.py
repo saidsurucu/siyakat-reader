@@ -11,6 +11,8 @@ Features:
                        `sag_varak_b` (right page, verify foliation) and `sol_varak_a` (left page, verify foliation).
   - `--deskew`       : Maximizes horizontal projection variance so stretched Siyakat `medd` bars align horizontally.
   - `--channel red`  : May reduce verso bleed-through on iron-gall ink manuscripts; `--bg-normalize` flattens stains.
+  - `--raw`          : Skips every tonal change (channel, background, contrast, sharpening) for a faithful colour view.
+  - `--rotate`       : Turns the output clockwise by 90/180/270 degrees, e.g. for notes written upside down.
   - Modes: `all` (overview + strips), `overview` (scaled 10%x10% grid), `strips` (horizontal bands),
            `columns` (vertical bands for multi-column Tahrir/Mevâcib/Cizye), `crop` (2.5x magnified percentage box).
 """
@@ -167,6 +169,18 @@ def enhance_ink(img: Image.Image, contrast: float = 1.35, sharpness: float = 1.6
     return work
 
 
+_ROTATIONS = {90: Image.Transpose.ROTATE_270, 180: Image.Transpose.ROTATE_180, 270: Image.Transpose.ROTATE_90}
+
+
+def rotate_clockwise(img: Image.Image, degrees: int = 0) -> Image.Image:
+    """Lossless quarter turns, clockwise as seen on screen."""
+    if degrees == 0:
+        return img
+    if degrees not in _ROTATIONS:
+        raise ValueError("--rotate must be 0, 90, 180 or 270.")
+    return img.transpose(_ROTATIONS[degrees])
+
+
 def _load_font(size: int):
     try:
         return ImageFont.load_default(size=size)
@@ -239,7 +253,7 @@ def make_columns(img: Image.Image, out_dir: str, prefix: str, columns: int = 3, 
     return {"mode": "columns_rtl", "count": len(outputs), "columns": outputs}
 
 
-def make_crop(img: Image.Image, out_path: str, box_str: str, upscale: float = 2.5) -> dict:
+def make_crop(img: Image.Image, out_path: str, box_str: str, upscale: float = 2.5, rotate: int = 0) -> dict:
     parts = [float(v.strip()) for v in box_str.split(",")]
     if len(parts) != 4:
         raise ValueError("--box must have 4 comma-separated percentages 'x0,y0,x1,y1' in 0..100.")
@@ -250,13 +264,14 @@ def make_crop(img: Image.Image, out_path: str, box_str: str, upscale: float = 2.
     x0, y0 = int(w * x0p / 100.0), int(h * y0p / 100.0)
     x1, y1 = max(x0 + 1, int(w * x1p / 100.0)), max(y0 + 1, int(h * y1p / 100.0))
 
-    crop = img.crop((x0, y0, x1, y1))
+    # The box is measured on the unrotated page, then the cut-out is turned.
+    crop = rotate_clockwise(img.crop((x0, y0, x1, y1)), rotate)
     if not math.isfinite(upscale) or upscale <= 0:
         raise ValueError("--upscale must be positive.")
     if upscale != 1.0:
         crop = crop.resize((max(1, int(crop.width * upscale)), max(1, int(crop.height * upscale))), Image.Resampling.LANCZOS)
     crop.save(out_path)
-    return {"mode": "crop", "box_pct": [x0p, y0p, x1p, y1p], "upscale": upscale, "output": os.path.abspath(out_path), "size": [crop.width, crop.height]}
+    return {"mode": "crop", "box_pct": [x0p, y0p, x1p, y1p], "upscale": upscale, "rotate_deg": rotate, "output": os.path.abspath(out_path), "size": [crop.width, crop.height]}
 
 
 def main():
@@ -278,6 +293,10 @@ def main():
     ap.add_argument("--max-side", type=int, default=2200, help="Max pixel dimension for overview grid (default: 2200)")
     ap.add_argument("--channel", choices=["rgb", "gray", "red"], default="rgb", help="'red' suppresses verso ink bleed-through")
     ap.add_argument("--bg-normalize", action="store_true", help="Flatten uneven paper illumination / stains")
+    ap.add_argument("--raw", action="store_true",
+                    help="Keep original colours: skip channel, background, contrast and sharpening steps")
+    ap.add_argument("--rotate", type=int, choices=[0, 90, 180, 270], default=0,
+                    help="Clockwise turn of the output. In crop mode --box is measured before turning")
     ap.add_argument("--contrast", type=float, default=1.35)
     ap.add_argument("--sharpness", type=float, default=1.6)
     args = ap.parse_args()
@@ -286,6 +305,8 @@ def main():
         ap.error("Require 0 <= overlap < 1 and positive dpi, max-side.")
     if args.gutter_pct is not None and args.split_spread == "none":
         ap.error("--gutter-pct requires --split-spread.")
+    if args.raw and (args.channel != "rgb" or args.bg_normalize):
+        ap.error("--raw cannot be combined with --channel or --bg-normalize.")
     if args.mode == "crop" and not args.box:
         ap.error("--mode crop requires --box x0,y0,x1,y1.")
     try:
@@ -315,6 +336,8 @@ def process(args):
         "input": os.path.abspath(args.input),
         "page": args.page,
         "dpi": args.dpi if args.input.lower().endswith(".pdf") else None,
+        "raw": args.raw,
+        "rotate_deg": args.rotate,
         "channel": args.channel,
         "bg_normalize": args.bg_normalize,
         "original_size": list(raw_img.size),
@@ -327,8 +350,16 @@ def process(args):
         deskew_ang = 0.0
         if args.deskew:
             folio_raw, deskew_ang = deskew_image(folio_raw)
-        enh = enhance_ink(folio_raw, contrast=args.contrast, sharpness=args.sharpness,
-                          channel=args.channel, bg_normalize=args.bg_normalize)
+        if args.raw:
+            enh = folio_raw
+            stem += "_raw"
+        else:
+            enh = enhance_ink(folio_raw, contrast=args.contrast, sharpness=args.sharpness,
+                              channel=args.channel, bg_normalize=args.bg_normalize)
+        if args.rotate:
+            stem += f"_rot{args.rotate}"
+            if args.mode != "crop":
+                enh = rotate_clockwise(enh, args.rotate)
         f_rep = {"folio": stem, "size": list(enh.size), "deskew_deg": deskew_ang, "outputs": []}
 
         if args.mode in ("all", "overview"):
@@ -341,7 +372,7 @@ def process(args):
         if args.mode == "crop":
             tag = args.box.replace(",", "_").replace(".", "p")
             cr_path = os.path.join(args.out_dir, f"{stem}_crop_{tag}.png")
-            f_rep["outputs"].append(make_crop(enh, cr_path, args.box, upscale=args.upscale))
+            f_rep["outputs"].append(make_crop(enh, cr_path, args.box, upscale=args.upscale, rotate=args.rotate))
         report["folios"].append(f_rep)
 
     print(json.dumps(report, ensure_ascii=False, indent=2))
