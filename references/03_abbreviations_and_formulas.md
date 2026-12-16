@@ -112,11 +112,11 @@ Siyakat metinlerinde bir kez yazılan şahıs, köy veya vakıf adı alt satırl
 
 1. **Çift Kanatlı `تحویل` Başlığı ve İlk Kelime Tuzağı:**
    - Yalnız hazineye gelir/bakiye girişini bildiren evrak sağ üstte **`[عن] تحویل`** (*[an-] tahvîl-i*) başlığıyla açılır; `یـل` uzantısı orta tepede kırılıp bütün ilk satırın üstünü örten çift kanatlı uzun bir keşîde (`︶︿︶`) oluşturur.
-   - **`تحویل` gövdesinin hemen altına sıkışan ilk ibareyi tek tahmine kilitlemeyin!** Bu dar alanda en sık şu iki kalıptan biri bulunur:
-     - **`ع اقچه =` (`عن اقچهٔ ...`)**: Ör. `عن اقچهٔ جزیهٔ گبران ادرنه و توابعها`, `عن اقچهٔ مقاطعهٔ ...`.
+   - **`تحویل` gövdesinin hemen altına sıkışan ilk ibareyi tek tahmine ve tek mali çerçeveye kilitlemeyin!** Bu dar alanda en sık şu iki kalıptan biri bulunur:
+     - **`ع اقچه =` (`عن اقچهٔ ...`)**: Ör. `عن اقچهٔ جزیهٔ گبران ادرنه و توابعها`, `عن اقچهٔ مقاطعهٔ ...` veya vakıf, gümrük ve avârız/sefer gelirleri. İlk tamlayanda tek bir anlam çerçevesine saplanıp satırın geri kalanını ona uydurmayın; evkâf, mukâtaa ve vergi/zahire adaylarını paralel sınayın.
      - **`[Şahıs Adı + Unvan]`**: Ör. `احمد اغا محصل جزیهٔ گبران سلانیک`, `حسن اغا سرغلام باقی امین گمرک ...`.
-2. **Satır Düzeni ve Satır Sonu İzâfet (`:`) Zinciri:**
-   - **Geriye Dönen Keşîde Üstü İstifler:** Bir kelimenin son harfi sola düz yatay çizgi halinde uzatılır; kâtip bu çizginin üstüne geri dönerek tamlamanın veya cümlenin devamını yazar. Çizginin üstündeki kelimeleri alttaki kelimenin parçası saymayın.
+2. **Satır Düzeni, Zincirleme Keşîde Üstü İstifler ve Satır Sonu İzâfet (`:`) Zinciri:**
+   - **Geriye Dönen ve Zincirleme (*Basamaklı*) Keşîde Üstü İstifler:** Bir kelimenin son harfi (`ـی`, `ـف`, `ـن`, `ـب`, `ـک`) sola düz yatay çizgi halinde uzatılır; kâtip bu çizginin **üstüne geri dönerek** tamlamanın veya cümlenin devamını yazar. Çizginin üstündeki kelimeleri alttaki kelimenin parçası saymayın. Şahıs adının yatay keşîdesi üstünde her zaman unvan bulunmaz; iki kelimelik muhasebe zarfları (`عن تحویل`, `بر وجه ...`, `در ذمت`, `در باقی` vb.) da doğrudan keşîde üstüne yazılıp kendi son kuyruğunu sonraki ibarenin altına ikinci bir basamak olarak uzatabilir. Keşîde üstündeki istifi yalnız tek kelimelik unvan varsaymayın; birleşik `--rasm` sorgusuyla çok kelimeli mali zarfları da tarayın.
    - **Satır Sonu İzâfet (`:` / `=`) Kuralı:** Satır en sol uçta üst üste iki nokta (`:`) ile bitiyorsa bir sonraki satırın ilk kelimesi bu izâfetin tamlayanıdır. Hazine adından sonra merkez ve taşra hazinesi adaylarını birlikte sınayın.
    - **Boş *Bâriz* Durumu:** Metinde tutara gönderme yapıldığı halde alt boşlukta Divan veya Arap-Hint rakamı yoksa belge tutarı henüz işlenmemiş kalem sureti/müsveddesi olabilir; metne tahmini sayı eklemeyin.
 3. **Mahsup ve Başmuhasebe Hazine Tezkiresi Şablonu:**

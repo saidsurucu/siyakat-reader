@@ -148,6 +148,10 @@ class DatesAndSearch(unittest.TestCase):
         self.assertTrue(lex.search_lexicon(genre_q="tezkire"))
         self.assertFalse(lex.search_lexicon(rasm_q="از عن سبب", strict=True))
         self.assertEqual(lex.search_lexicon(text_q="narh")[0]["ottoman"], "اسعار")
+        # Productive Persian/Arabic suffix stemming on strict & loose rasm
+        for derived, root in (("مرٮرڡهکاں", "مرتزقه"), ("مرٮرڡکاں", "مرتزقه"), ("حاںهها", "خانه")):
+            hits = lex.search_lexicon(rasm_q=derived, strict=True)
+            self.assertTrue(any(h["ottoman"] == root and h["match_tier"].startswith("stemmed_") for h in hits), derived)
         readme = (ROOT / "README.md").read_text(encoding="utf8")
         sample = re.search(r'audit\.py decode "([^"]+)"', readme).group(1)
         self.assertEqual(audit.decode_siyaq(sample)["exact_fraction"], "57121/2")

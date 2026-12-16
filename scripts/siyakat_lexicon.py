@@ -266,6 +266,33 @@ if _EXTENDED_LEXICON_PATH.is_file():
         LEXICON.extend(json.load(_ext_f))
 
 
+_PRODUCTIVE_SUFFIXES = (
+    # (strict_rasm_suffix, display_label, restore_final_heh)
+    ("هکاں", "+ـه‌گان", False),
+    ("کاں", "+ـگان", False),
+    ("کاں", "+ـگان (ه→گان)", True),
+    ("یاں", "+ـیان", False),
+    ("اں", "+ـان", False),
+    ("ها", "+ـها", False),
+    ("اٮ", "+ـات", False),
+    ("اٮ", "+ـات (ه→ات)", True),
+    ("یں", "+ـین", False),
+    ("سی", "+ـسی", False),
+)
+
+
+def _iter_stemmed_queries(skeleton: str):
+    """Yields (stem_strict, stem_loose, suffix_label) for productive Ottoman/Persian suffixes."""
+    for sfx_rasm, label, restore_heh in _PRODUCTIVE_SUFFIXES:
+        if skeleton.endswith(sfx_rasm):
+            base = skeleton[: -len(sfx_rasm)]
+            if restore_heh:
+                base = base + "ه"
+            if len(base) >= 3:
+                base_loose = "".join(LOOSE_MAP.get(ch, ch) for ch in base)
+                yield base, base_loose, label
+
+
 def _match_rasm_entry(query: str, entry_ottoman: str, strict: bool = False):
     skeleton = to_rasm(query)
     if not skeleton:
@@ -278,9 +305,19 @@ def _match_rasm_entry(query: str, entry_ottoman: str, strict: bool = False):
             return rank, f"exact_strict_{kind}"
         if loose and any(to_rasm(c, loose=True) == loose for c in candidates):
             return rank + 1, f"exact_loose_{kind}"
+
+    # Productive plural/possessive suffix stemming (e.g. مرتزقه‌گان -> مرتزقه, مقاطعات -> مقاطعه)
+    cand_strict = {to_rasm(c) for c in words + phrases}
+    cand_loose = {to_rasm(c, loose=True) for c in words + phrases} if not strict else set()
+    for stem_s, stem_l, label in _iter_stemmed_queries(skeleton):
+        if stem_s in cand_strict:
+            return 5, f"stemmed_strict ({label})"
+        if not strict and stem_l in cand_loose:
+            return 6, f"stemmed_loose ({label})"
+
     if loose and len(loose) >= 3:
         if any(_levenshtein_le1(loose, to_rasm(c, loose=True)) for c in words + phrases):
-            return 5, "near_edit_distance_1"
+            return 7, "near_edit_distance_1"
     return None
 
 
