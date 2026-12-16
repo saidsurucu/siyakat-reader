@@ -19,6 +19,7 @@ description: >-
 | Rakam dizilişi, Unicode, kesir, benzer şekiller | [Divan rakamları](references/02_divan_rakamlari_and_fractions.md) · Levha 07–09, 11 |
 | Kısaltma, ay, kıst, tarih, iptal şerhi ve tek varak tahvîl/tezkire şablonları | [Rumuzlar, takvim ve tezkire şablonları](references/03_abbreviations_and_formulas.md) |
 | Defter düzeni, vergi, ücret, hesap türleri ve JSON girdileri | [Defter türleri ve denetim örnekleri](references/04_defter_genres_and_merdiven.md) · Levha 10, 12–13 |
+| Kararsız harf, kelime sınırı, ekli biçim veya bağımsız ikinci okuma | [Alternatif okumaları sınama](references/05_alternative_readings.md) · `--scan` |
 
 İlgili başlıktaki levhayı bir görsel görüntüleyiciyle aç. Önce aynı kâtibin açık örneklerini ara. Sonra levhadaki harf, rakam veya örnek numarasıyla karşılaştır. Yalnız inceleyebildiğin levha ve hücreye atıf yap.
 
@@ -51,8 +52,9 @@ python3 scripts/siyakat_image_prep.py "$BELGE" --out-dir "$CIKTI" \
 
 ## Satırı ve hesabı oku
 
-1. Başlığa ve satır düzenine göre belge/defter türünü geçici olarak belirle. Tek varak ortasında 2–6 satırlık müstakil kayıtlarda (`تحویل`, irsâliye, hazine tezkiresi, ruûs) önce `--genre tezkire` şablonlarını kontrol et. Bir sayfada farklı kayıt türleri, takvimler ve birimler bulunabilir. Terim veya hesap düzene uymuyorsa ilk sınıflandırmayı yeniden değerlendir.
-2. Noktalar düşebilir, normalde birleşmeyen harfler bitişebilir. Kelime iskeletini (*rasm*), kalıp ibareyi ve rumuzun konumunu birlikte incele:
+1. **Önce görüntü.** Sözlük ve şablonlara bakmadan ham kesitte seçilen harf iskeletini (*rasm*) ve olası kelime sınırlarını belirle. Tereddütlü yerde hangi çizginin hangi harfe ait olduğu değişiyorsa iki olasılığı da koru. Kâtip boşluk bırakmış olsa bile bir parçanın önceki kelimeye veya sonraki satıra bağlanıp bağlanmadığını denetle.
+2. **Sonra bağlam.** Başlığa ve düzene göre geçici bir belge türü seç. Tek varak ortasında 2–6 satırlık müstakil kayıtlarda `--genre tezkire` ile şablonlara bak. Belge türü kelime dağarcığını sınırlamaz. Bir satırda farklı kalemlere ait terimler, takvimler ve birimler bulunabilir.
+   - **Belirsiz okumalar.** Kelime sınırı şüpheliyse veya görünen harfler kalıba uymuyorsa [alternatif okuma adımlarını](references/05_alternative_readings.md) uygula. Aynı kesitin farklı iskeletlerini tekrarlı `--scan` ile karşılaştır. `--prefer-genre` eşdeğer adayları sıralar, `--genre` diğer türleri eler. Özellikle ad, unvan, tutar veya tarih sonucu değiştiriyorsa ilk tahmini görmeyen ikinci bir okuyucudan yararlanabilirsin. Tek ajanla da karşı okuma yapabilirsin.
    - **İlk kelimeye ve tek mali çerçeveye kilitlenme:** Çift kanatlı `تحویل` başlığının hemen altına sıkışan ilk ibarede tek bir tahmin veya bağlama saplanıp tüm satırı ona göre kurgulama; `ع اقچه =` (`عن اقچهٔ ...`), `عن مال ...` ve `[Şahıs adı + unvan]` kalıplarını, tamlayanlarda ise **evkâf**, **mukâtaa/gümrük**, **cizye** ve **avârız/sefer** çerçevelerini paralel sına.
    - **Halkasız yatay `ـف`, zincirleme keşîdeler ve satır sonu izâfeti (`:`):** `ب، س، ف، ق، ک، ن، ی` sonlarının sola düz uzanan yatay kuyruklarını üstüne geri dönülerek yazılmış sonraki ibareden ayır. Sonda **`ف` (`ـف`; ör. `مصرف`, `سیف`, `اوقاف`)** çoğu kez baş halkasını kaybedip `ـی / ـن` gibi düz yatay çizgiye dönüşür; halka yok diye `ـف` adaylarını eleme. Bir kelimenin yatay keşîdesi üstündeki istifi yalnız tek kelimelik unvan sanma; iki kelimelik muhasebe zarflarının da keşîde üstüne binip kendi son kuyruğunu sonraki ibarenin altına basamaklı uzatabileceğini hesaba kat ve birleşik `--rasm` sorgusu koştur. Satır sol uçta `:` veya `=` ile bitiyorsa alt satırın ilk kelimesini tamlayan olarak bağla.
    - **Üstten örten `سنه` çizgisi:** Yıl rakamından önceki yatay `سنه` keşîdesinin altında iki küçük harf varsa `فی <gün> <ay>` yanında `در` ihtimalini de sına.
@@ -65,6 +67,7 @@ python3 scripts/siyakat_image_prep.py "$BELGE" --out-dir "$CIKTI" \
 python3 scripts/siyakat_lexicon.py --rasm "فرموده"
 python3 scripts/siyakat_lexicon.py --genre tezkire
 python3 scripts/siyakat_lexicon.py --rasm "حاصل" --strict
+python3 scripts/siyakat_lexicon.py --scan "عوارض خانه" --scan "عوارضخانه" --prefer-genre avariz
 python3 scripts/siyakat_lexicon.py --sigil "ق" --genre tahrir
 python3 scripts/siyakat_lexicon.py --query "narh"
 python3 scripts/siyakat_math_audit.py date 1300 3 31 --calendar mali
@@ -81,5 +84,6 @@ python3 scripts/siyakat_math_audit.py audit '{"type":"merdiven","stated_total":"
 Kullanıcının istediği dili, yazı sistemini ve kapsamı izle. Tam sayfa için künye ve yer bilgisi, satır sırasıyla aktarım, varsa hesap karşılaştırması ve tereddütlü okumaları ver. Belirsiz noktada satırı veya kesiti, güven gerekçesini ve desteklenen alternatifleri belirt.
 
 - `[okundu]` görüntüde seçilen veriyi, `[çıkarım]` hesap veya bağlamdan elde edilen sonucu, `[varsayım]` sınanacak öneriyi gösterir. Okunamayan yeri `[?]` bırak. Hesapla bulunan tutarı diplomatik metne ekleme.
+- Son kontrolde her kelimeyi kesitteki yerine geri bağla. Bir çizgiyi iki kelime için kullanma. Başlığı, eki veya izâfeti yalnız kalıptan tamamladıysan eklediğin kısmı köşeli parantezle göster. Görüntü iki okumayı da destekliyorsa ayrımı sağlayamayan harfi belirt.
 - Osmanlıca metinde kef `ک`, ye `ی`, gâf `گ`, he `ه`, izafet `هٔ` (U+0647 ve U+0654), gerekli yerlerde ZWNJ (U+200C) ve olağan rakamlar için `٠١٢٣٤٥٦٧٨٩` kullan. Siyakat işaretlerini, doğrudan Arapça alıntıları ve kullanıcının özel çevriyazı tercihlerini koru.
 - Arap harfli aktarımı `python3 scripts/siyakat_lexicon.py --lint "@/tam/yol/metin.txt"` ile denetle. Uyarıları kaynakla karşılaştır. Bu denetim seçili kod noktalarını tarar, imlayı ve okumanın doğruluğunu ayrıca incele.

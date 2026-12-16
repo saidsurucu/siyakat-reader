@@ -15,7 +15,8 @@ siyakat-reader/
 │   ├── 01_letter_anatomy_and_ligatures.md           # Siyakat harf anatomisi, çakışma tuzakları ve Fekete 1-105 ligatür anahtarı
 │   ├── 02_divan_rakamlari_and_fractions.md          # Divan rakamları, Unicode U+1ED00 tablosu, yüzyıl evrimi ve 96 paydalı kesirler
 │   ├── 03_abbreviations_and_formulas.md             # Rumûzât, Hicrî/Malî takvim, Sıvış yılı, kontrol şerhleri ve tek varak tahvîl/tezkire şablonları
-│   └── 04_defter_genres_and_merdiven.md             # Defter türleri, Merdiven yöntemi ve JSON muhasebe denetim şablonları
+│   ├── 04_defter_genres_and_merdiven.md             # Defter türleri, Merdiven yöntemi ve JSON muhasebe denetim şablonları
+│   └── 05_alternative_readings.md                   # Kelime sınırları, ekli biçimler ve bağımsız ikinci okuma
 ├── resources/
 │   ├── plates/                                      # 13 yüksek çözünürlüklü paleografik karşılaştırma levhası (plate_01..13.png)
 │   └── siyakat_extended_lexicon.json                # Fekete 1-105 ligatürleri, tezkire şablonları ve Zafer Şık siyakat lügati (toplam 1.358 madde)
@@ -58,6 +59,8 @@ python3 scripts/siyakat_image_prep.py belge.tif \
 
 ```bash
 python3 scripts/siyakat_lexicon.py --rasm "حاسل"          # Noktasız siyakat iskeletiyle arama (حاصل)
+python3 scripts/siyakat_lexicon.py --scan "دفترخانه" --scan "دفتر خانه" --strict
+python3 scripts/siyakat_lexicon.py --rasm "مزعه‌ها" --prefer-genre tahrir
 python3 scripts/siyakat_lexicon.py --rasm "فرموده"        # Fekete plate_06 ligatür ve tezkire kalıbı eşleşmeleri
 python3 scripts/siyakat_lexicon.py --sigil "ق"            # Tek/çok harfli kısaltmanın defter türlerine göre anlamları
 python3 scripts/siyakat_lexicon.py --query "narh"         # Latin harfli okunuş ve anlam alanlarında anahtar kelime araması
@@ -65,6 +68,8 @@ python3 scripts/siyakat_lexicon.py --genre tezkire        # Tek varak tahvîl, i
 python3 scripts/siyakat_lexicon.py --genre evkaf          # Defter türüne göre mali klişeler (tahrir, cizye, mevacib, evkaf, kontrol, lugat...)
 python3 scripts/siyakat_lexicon.py --lint @transkript.md  # Arapça U+0643/064A/0649/0629 ve Farsça rakam (U+06F0-06F9) denetimi
 ```
+
+`--scan` aynı kesit için farklı harf ve kelime sınırı önerilerini karşılaştırır. `--prefer-genre` eşit düzeydeki sonuçları sıralarken diğer türleri korur. `--genre` yalnız seçilen türü getirir. Ek ayrıldıktan sonra kökte bir harflik farkla bulunan adaylar `stemmed_near` olarak işaretlenir. Bu adaylar `--strict` modunda gösterilmez. Ayrıntılar ve isteğe bağlı ikinci okuyucu için [alternatif okuma rehberine](references/05_alternative_readings.md) bakın.
 
 ### 3. Divan Rakamları, Takvim/Sıvış ve Muhasebe Denetçisi (`siyakat_math_audit.py`)
 

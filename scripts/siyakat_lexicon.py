@@ -13,9 +13,12 @@ Usage:
   5. `python3 siyakat_lexicon.py --lint "<metin_veya_@dosya>"`
                                                    -> Audits Ottoman Arabic-script transcription against
                                                       `ottoman-ocr-unicode` rules (flags U+0643/064A/0649/0629/06C0/06C1/06F0-06F9).
+  6. `python3 siyakat_lexicon.py --scan "دفترخانه" --scan "دفتر خانه" --prefer-genre tahrir`
+                                                   -> Compare alternative readings and word boundaries.
 """
 
 import argparse
+from functools import lru_cache
 import json
 from pathlib import Path
 import sys
@@ -293,32 +296,46 @@ def _iter_stemmed_queries(skeleton: str):
                 yield base, base_loose, label
 
 
-def _match_rasm_entry(query: str, entry_ottoman: str, strict: bool = False):
-    skeleton = to_rasm(query)
-    if not skeleton:
-        return None
-    phrases = [p.strip() for p in entry_ottoman.split("/") if p.strip()]
-    words = [word for phrase in phrases for word in phrase.split()]
-    loose = to_rasm(query, loose=True) if not strict else None
-    for rank, kind, candidates in ((1, "phrase", phrases), (3, "word", words)):
-        if any(to_rasm(c) == skeleton for c in candidates):
-            return rank, f"exact_strict_{kind}"
-        if loose and any(to_rasm(c, loose=True) == loose for c in candidates):
-            return rank + 1, f"exact_loose_{kind}"
+@lru_cache(maxsize=4096)
+def _entry_forms(ottoman):
+    """Keep the actual matching form separate from its parent entry."""
+    phrases = [p.strip() for p in ottoman.split("/") if p.strip()]
+    words = [w for p in phrases for w in p.split() if w not in phrases]
+    return tuple((form, to_rasm(form), to_rasm(form, loose=True), partial)
+                 for partial, forms in ((False, phrases), (True, words))
+                 for form in dict.fromkeys(forms))
 
-    # Productive plural/possessive suffix stemming (e.g. مرتزقه‌گان -> مرتزقه, مقاطعات -> مقاطعه)
-    cand_strict = {to_rasm(c) for c in words + phrases}
-    cand_loose = {to_rasm(c, loose=True) for c in words + phrases} if not strict else set()
-    for stem_s, stem_l, label in _iter_stemmed_queries(skeleton):
-        if stem_s in cand_strict:
-            return 5, f"stemmed_strict ({label})"
-        if not strict and stem_l in cand_loose:
-            return 6, f"stemmed_loose ({label})"
 
-    if loose and len(loose) >= 3:
-        if any(_levenshtein_le1(loose, to_rasm(c, loose=True)) for c in words + phrases):
-            return 7, "near_edit_distance_1"
-    return None
+def _match_rasm_entry(query, skeleton, loose, stems, ottoman):
+    best = None
+    for form, key, broad, partial in _entry_forms(ottoman):
+        # Slash-separated alternatives can share a rasm. Preserve the queried
+        # spelling while the full entry still displays the other possibilities.
+        if not partial and query == form:
+            return 1, False, "exact_strict_phrase", form
+        kind = "word" if partial else "phrase"
+        if skeleton == key:
+            rank, tier = (3 if partial else 1), f"exact_strict_{kind}"
+        elif loose == broad:
+            rank, tier = (4 if partial else 2), f"exact_loose_{kind}"
+        else:
+            rank, tier = None, None
+            if loose and len(loose) >= 3 and _levenshtein_le1(loose, broad):
+                rank, tier = 7, "near_edit_distance_1"
+            for base, base_loose, label in stems:
+                if base == key:
+                    rank, tier = 5, f"stemmed_strict ({label})"
+                    break
+                if loose and base_loose == broad and rank != 6:
+                    rank, tier = 6, f"stemmed_loose ({label})"
+                # Allow just one damaged letter after removing a known suffix.
+                # Short roots and incidental words in long entries are too noisy.
+                elif (loose and rank is None and not partial and len(base) >= 4
+                      and len(key) >= 4 and _levenshtein_le1(base_loose, broad)):
+                    rank, tier = 8, f"stemmed_near ({label})"
+        if tier and (best is None or (rank, partial) < best[:2]):
+            best = (rank, partial, tier, form)
+    return best
 
 
 def _search_key(text: str) -> str:
@@ -328,15 +345,29 @@ def _search_key(text: str) -> str:
                    if not ("\u0300" <= c <= "\u036f"))
 
 
-def search_lexicon(rasm_q: str = None, sigil_q: str = None, text_q: str = None, genre_q: str = None, strict: bool = False) -> list:
+def search_lexicon(rasm_q: str = None, sigil_q: str = None, text_q: str = None,
+                   genre_q: str = None, strict: bool = False, prefer_genres=()) -> list:
     scored = []
+    if rasm_q:
+        skeleton = to_rasm(rasm_q)
+        if not skeleton:
+            return []
+        loose = None if strict else to_rasm(rasm_q, loose=True)
+        stems = list(_iter_stemmed_queries(skeleton))
     for entry in LEXICON:
         if genre_q and entry["genre"].lower() != genre_q.lower():
             continue
 
+        if rasm_q:
+            match = _match_rasm_entry(rasm_q, skeleton, loose, stems, entry["ottoman"])
+            if not match:
+                continue
+            rank, partial, tier, form = match
+            priority = (rank, partial, entry["genre"] not in prefer_genres)
+            scored.append((priority, dict(entry, match_tier=tier, matched_form=form, partial=partial)))
+            continue
+
         item = dict(entry)
-        item["rasm_strict"] = to_rasm(entry["ottoman"], loose=False)
-        item["rasm_loose"] = to_rasm(entry["ottoman"], loose=True)
 
         if sigil_q:
             sq = to_rasm(sigil_q, loose=False)
@@ -350,14 +381,6 @@ def search_lexicon(rasm_q: str = None, sigil_q: str = None, text_q: str = None, 
                 scored.append((2, item))
             continue
 
-        if rasm_q:
-            m = _match_rasm_entry(rasm_q, entry["ottoman"], strict=strict)
-            if m:
-                rank, tier = m
-                item["match_tier"] = tier
-                scored.append((rank, item))
-            continue
-
         if text_q:
             q = _search_key(text_q)
             blob = f"{entry['sigil']} {entry['ottoman']} {entry['latin']} {entry['meaning']} {entry['genre']}".lower()
@@ -368,7 +391,69 @@ def search_lexicon(rasm_q: str = None, sigil_q: str = None, text_q: str = None, 
         scored.append((1, item))
 
     scored.sort(key=lambda pair: pair[0])
+    for _, item in scored:
+        item["rasm_strict"] = to_rasm(item["ottoman"])
+        item["rasm_loose"] = to_rasm(item["ottoman"], loose=True)
     return [it for _, it in scored]
+
+
+def _scan_candidates(hits, *, joined, length):
+    """Keep different interpretations visible, with context for partial hits."""
+    seen = set()
+    for hit in hits:
+        if joined and (hit["partial"] or (length < 5 and "near" in hit["match_tier"])):
+            continue
+        identity = (hit["matched_form"], hit["genre"])
+        if identity in seen:
+            continue
+        seen.add(identity)
+        row = {k: hit[k] for k in ("matched_form", "genre", "match_tier")}
+        if hit["matched_form"] == hit["ottoman"]:
+            row["latin"] = hit["latin"]
+        else:
+            row.update(entry_ottoman=hit["ottoman"], entry_latin=hit["latin"])
+        yield row
+
+
+def scan_rasm(query, *, genre_q=None, strict=False, prefer_genres=()):
+    """Compare local boundaries without committing to a single transcription."""
+    fragments = query.split()
+    spans, splits = [], []
+    # A split needs two independent, exact headwords. Do not match stray words
+    # inside longer entries or combine fuzzy evidence on either side of a cut.
+    headwords = {}
+    for entry in sorted(LEXICON, key=lambda e: e["genre"] not in prefer_genres):
+        if genre_q and entry["genre"] != genre_q:
+            continue
+        for form, key, _, partial in _entry_forms(entry["ottoman"]):
+            if not partial and len(key) >= 3 and len(form.split()) == 1:
+                headwords.setdefault(key, {}).setdefault(form, entry["genre"])
+
+    for i, fragment in enumerate(fragments):
+        key = to_rasm(fragment)
+        for cut in range(3, len(key) - 2):
+            left, right = headwords.get(key[:cut]), headwords.get(key[cut:])
+            if left and right:
+                parts = []
+                for forms, aligns in ((left, fragment.startswith), (right, fragment.endswith)):
+                    form = next((f for f in forms if aligns(f)), next(iter(forms)))
+                    parts.append({"matched_form": form, "genre": forms[form],
+                                  "alternatives": [f for f in forms if f != form]})
+                splits.append({"fragment": i + 1, "cut": cut, "parts": parts})
+
+        for end in range(i + 1, min(len(fragments), i + 3) + 1):
+            text = " ".join(fragments[i:end])
+            gap = "?" in text or "؟" in text
+            hits = [] if gap else search_lexicon(
+                rasm_q=text, genre_q=genre_q, strict=strict, prefer_genres=prefer_genres)
+            joined = end > i + 1
+            candidates = list(_scan_candidates(hits, joined=joined, length=len(to_rasm(text))))
+            if candidates or not joined:
+                spans.append({"start": i + 1, "end": end, "text": text,
+                              "count": len(candidates), "matches": candidates[:3]})
+            if gap:
+                break
+    return {"query": query, "spans": spans, "splits": splits}
 
 
 def lint_ottoman_unicode(text: str) -> dict:
@@ -404,17 +489,23 @@ def main():
     ap = argparse.ArgumentParser(description="Siyakat Rasm Solver, Rumûzât Lexicon & Ottoman Unicode Linter")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--rasm", help="Unpointed or pointed Arabic-script skeleton (loose Siyakat mode by default)")
-    ap.add_argument("--strict", action="store_true", help="Require a strict skeleton for --rasm or literal spelling for --sigil")
+    mode.add_argument("--scan", action="append", help="Compare adjacent fragments and possible splits. Repeat for alternative readings")
+    ap.add_argument("--strict", action="store_true", help="Require strict skeletons for --rasm/--scan or literal spelling for --sigil")
     mode.add_argument("--sigil", help="Single/multi-letter Siyakat abbreviation (e.g. 'م', 'ق', 'ن', 'ج', 'ط', 'ب')")
     mode.add_argument("--query", help="Keyword search across Latin, Turkish, and Ottoman fields")
-    ap.add_argument("--genre", choices=GENRES, help="Filter by register genre")
+    genres = ap.add_mutually_exclusive_group()
+    genres.add_argument("--genre", choices=GENRES, help="Filter by register genre")
+    genres.add_argument("--prefer-genre", choices=GENRES, action="append", default=[],
+                        help="Prefer these genres on tied --rasm/--scan matches without excluding others. Repeatable")
     mode.add_argument("--lint", help="Check Ottoman text (or @path/to/file) for forbidden Arabic/Persian Unicode characters")
     ap.add_argument("--json", action="store_true", help="Output JSON (default behavior)")
     args = ap.parse_args()
 
-    if args.strict and not (args.rasm or args.sigil):
-        ap.error("--strict requires --rasm or --sigil.")
-    if any(q is not None and not q.strip() for q in (args.rasm, args.sigil, args.query)):
+    if args.strict and not (args.rasm or args.scan or args.sigil):
+        ap.error("--strict requires --rasm, --scan or --sigil.")
+    if args.prefer_genre and not (args.rasm or args.scan):
+        ap.error("--prefer-genre requires --rasm or --scan.")
+    if any(q is not None and not q.strip() for q in (args.rasm, args.sigil, args.query, *(args.scan or []))):
         ap.error("Empty search term.")
     if args.lint is not None:
         if args.genre:
@@ -430,7 +521,14 @@ def main():
         print(json.dumps(res, ensure_ascii=False, indent=2))
         sys.exit(0 if res["passed"] else 1)
 
-    matches = search_lexicon(rasm_q=args.rasm, sigil_q=args.sigil, text_q=args.query, genre_q=args.genre, strict=args.strict)
+    if args.scan:
+        scans = [scan_rasm(q, genre_q=args.genre, strict=args.strict, prefer_genres=args.prefer_genre)
+                 for q in args.scan]
+        print(json.dumps({"scans": scans}, ensure_ascii=False, indent=2))
+        return
+
+    matches = search_lexicon(rasm_q=args.rasm, sigil_q=args.sigil, text_q=args.query,
+                             genre_q=args.genre, strict=args.strict, prefer_genres=args.prefer_genre)
     print(json.dumps({"count": len(matches), "matches": matches}, ensure_ascii=False, indent=2))
 
 

@@ -161,6 +161,108 @@ class DatesAndSearch(unittest.TestCase):
         self.assertTrue(lex.lint_ottoman_unicode("کی ٤")["passed"])
 
 
+class UncertainReadings(unittest.TestCase):
+    def test_one_missing_letter_in_an_inflected_root(self):
+        for query, root in (("مزعه‌ها", "مزرعه"), ("متویان", "متولی"), ("مقاعه‌ها", "مقاطعه")):
+            with self.subTest(query=query):
+                matches = lex.search_lexicon(rasm_q=query)
+                roots = [m for m in matches if m["ottoman"] == root]
+                self.assertTrue(roots)
+                self.assertIn("stemmed_near", roots[0]["match_tier"])
+                self.assertFalse(any(m["ottoman"] == root for m in
+                                     lex.search_lexicon(rasm_q=query, strict=True)))
+
+    def test_no_fuzzy_expansion_of_short_or_twice_damaged_stems(self):
+        for query, unexpected in (("درها", "دفتر"), ("مخطعه‌ها", "مقاطعه"), ("مرها", "مرد")):
+            self.assertNotIn(unexpected, [m["ottoman"] for m in lex.search_lexicon(rasm_q=query)])
+
+    def test_preference_breaks_ties_without_removing_other_genres(self):
+        hits = lex.search_lexicon(rasm_q="چفت", prefer_genres=["cizye"])
+        self.assertEqual(hits[0]["genre"], "cizye")
+        self.assertIn("tahrir", {h["genre"] for h in hits})
+        hits = lex.search_lexicon(rasm_q="خانه", prefer_genres=["avariz"])
+        self.assertEqual(hits[0]["ottoman"], "خانه")
+        self.assertTrue(all(h["genre"] == "tahrir" for h in
+                            lex.search_lexicon(rasm_q="چفت", genre_q="tahrir")))
+
+    def test_derived_match_distinguishes_root_from_surrounding_phrase(self):
+        hits = lex.search_lexicon(rasm_q="متولیان")
+        self.assertEqual(hits[0]["ottoman"], "متولی")
+        self.assertEqual(next(m for m in hits if m["ottoman"] == "در ذمت متولی")["matched_form"], "متولی")
+
+    def test_same_skeleton_does_not_overwrite_the_supplied_spelling(self):
+        for query in ("خلیل", "جلیل", "سبت", "سبب"):
+            with self.subTest(query=query):
+                match = lex.search_lexicon(rasm_q=query, strict=True)[0]
+                self.assertEqual(match["matched_form"], query)
+                self.assertIn("/", match["ottoman"])
+
+
+class RasmScan(unittest.TestCase):
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, "-B", str(ROOT / "scripts/siyakat_lexicon.py"), *args],
+                              text=True, capture_output=True)
+
+    def test_scan_compares_boundaries_and_separate_hypotheses(self):
+        proc = self.run_cli("--scan", "چوقه دار چفت", "--scan", "دفترخانه", "--prefer-genre", "cizye")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        first, second = json.loads(proc.stdout)["scans"]
+        spans = {(row["start"], row["end"]): row["matches"] for row in first["spans"]}
+        self.assertEqual(spans[1, 1][0]["matched_form"], "چوقه")
+        self.assertEqual(spans[1, 2][0]["matched_form"], "چوقه‌دار")
+        self.assertEqual(spans[3, 3][0]["genre"], "cizye")
+        self.assertEqual(second["spans"][0]["matches"][0]["matched_form"], "دفتر خانه")
+        self.assertIn(["دفتر", "خانه"], [[part["matched_form"] for part in s["parts"]]
+                                       for s in second["splits"]])
+
+    def test_missing_fragment_blocks_joins_and_short_splits_are_not_guessed(self):
+        proc = self.run_cli("--scan", "چوقه [?] دار", "--scan", "چفت", "--strict")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        gap, short = json.loads(proc.stdout)["scans"]
+        self.assertTrue(all(span["start"] == span["end"] for span in gap["spans"]))
+        self.assertEqual(gap["spans"][1]["matches"], [])
+        self.assertEqual(short["splits"], [])
+
+    def test_strict_scan_keeps_three_part_phrase_and_excludes_near_matches(self):
+        proc = self.run_cli("--scan", "خارج از دفتر", "--scan", "مزعه‌ها", "--strict")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        phrase, imperfect = json.loads(proc.stdout)["scans"]
+        self.assertIn("خارج از دفتر", [m["matched_form"] for s in phrase["spans"]
+                                      if s["end"] - s["start"] == 2 for m in s["matches"]])
+        self.assertFalse(imperfect["spans"][0]["matches"])
+
+    def test_soft_genre_preference_in_single_query(self):
+        proc = self.run_cli("--rasm", "چفت", "--prefer-genre", "cizye")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        hits = json.loads(proc.stdout)["matches"]
+        self.assertEqual(hits[0]["genre"], "cizye")
+        self.assertIn("tahrir", [m["genre"] for m in hits])
+
+    def test_incompatible_filters_and_empty_scans_are_rejected(self):
+        for options in (("--scan", "  "), ("--scan", "چفت", "--genre", "cizye", "--prefer-genre", "units"),
+                        ("--query", "cift", "--prefer-genre", "cizye")):
+            self.assertEqual(self.run_cli(*options).returncode, 2)
+
+    def test_scan_does_not_label_one_word_with_a_whole_phrases_reading(self):
+        hits = lex.scan_rasm("دار", strict=True)["spans"][0]["matches"]
+        word = next(h for h in hits if h["matched_form"] == "دار")
+        self.assertNotIn("latin", word)
+        self.assertEqual(word["entry_ottoman"], "مهمان دار")
+        self.assertEqual(word["entry_latin"], "mihmân-dâr")
+
+    def test_split_does_not_hide_other_spellings_with_the_same_skeleton(self):
+        splits = lex.scan_rasm("جلیلخانه", strict=True)["splits"]
+        part = next(s for s in splits if s["cut"] == 4)["parts"][0]
+        self.assertIn("alternatives", part)
+        self.assertEqual({part["matched_form"], *part["alternatives"]}, {"خلیل", "جلیل"})
+
+    def test_scan_avoids_duplicate_lexemes_and_joins_on_weak_evidence(self):
+        hits = lex.scan_rasm("مزعهها")["spans"][0]["matches"]
+        self.assertEqual([h["matched_form"] for h in hits].count("مزرعه"), 1)
+        weak = lex.scan_rasm("در بر")["spans"]
+        self.assertFalse(any(s["start"] != s["end"] for s in weak))
+
+
 @unittest.skipUnless(Image, "Pillow required for image tests")
 class Scans(unittest.TestCase):
     def test_blank_and_sparse(self):
