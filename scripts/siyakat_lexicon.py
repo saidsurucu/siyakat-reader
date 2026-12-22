@@ -15,12 +15,16 @@ Usage:
                                                       `ottoman-ocr-unicode` rules (flags U+0643/064A/0649/0629/06C0/06C1/06F0-06F9).
   6. `python3 siyakat_lexicon.py --scan "دفترخانه" --scan "دفتر خانه" --prefer-genre tahrir`
                                                    -> Compare alternative readings and word boundaries.
+  7. `python3 siyakat_lexicon.py --review "<metin_veya_@dosya>"`
+                                                   -> Final check of a draft: lists every unread or doubtful spot
+                                                      and every formula whose usual companion word is absent.
 """
 
 import argparse
 from functools import lru_cache
 import json
 from pathlib import Path
+import re
 import sys
 import unicodedata
 
@@ -485,6 +489,87 @@ def lint_ottoman_unicode(text: str) -> dict:
     return {"passed": len(violations) == 0, "violation_count": len(violations), "violations": violations[:50]}
 
 
+# Companion words that normally accompany a formula in single-sheet treasury
+# documents. A miss is a place to look at again, never text to insert.
+FORMULA_CHECKS = (
+    # (trigger words, companions, tokens to look before, tokens to look after, last occurrence only, note)
+    (("شده",), ("فرموده",), 0, 1, True,
+     "Son `شده / داده / نوشته` yükleminden sonra `فرموده` ara."),
+    (("داده",), ("فرموده",), 0, 1, True,
+     "Son `شده / داده / نوشته` yükleminden sonra `فرموده` ara."),
+    (("نوشته",), ("فرموده", "برموجب"), 0, 1, True,
+     "Son `شده / داده / نوشته` yükleminden sonra `فرموده` ara. Hazine tezkiresinde doğrudan `برموجب` da gelebilir."),
+    (("در", "سنه"), ("الواقع", "المؤرخ", "تحریراً", "فی"), 5, 0, False,
+     "`در سنه` önünde `الواقع` gibi bir tarih bağlacı ara."),
+    (("تمسک",), ("ممهور",), 2, 2, False,
+     "`تمسک` yanında `ممهور` ara."),
+    (("با", "فرمان"), ("شریف", "عالی", "همایون"), 0, 1, False,
+     "`با فرمان` ardından `شریف` veya `عالی` ara."),
+)
+_FINAL_PREDICATES = ("شده", "داده", "نوشته")
+_UNREAD = re.compile(r"\[[^\]]*[?؟][^\]]*\]")
+_DOUBTFUL = re.compile(r"\(\s*[?؟]\s*\)")
+_DRAFT_TOKEN = re.compile(rf"{_UNREAD.pattern}|{_DOUBTFUL.pattern}|[^\s\[\]()]+")
+
+
+def review_draft(text: str) -> dict:
+    """List what still has to be compared with the image before delivery."""
+    tokens = []  # (kind, text, line)
+    for lineno, line in enumerate(text.splitlines(), 1):
+        for found in _DRAFT_TOKEN.findall(line):
+            if _UNREAD.fullmatch(found):
+                kind = "unread"
+            elif _DOUBTFUL.fullmatch(found):
+                kind = "doubtful"
+            else:
+                kind, found = "word", found.strip(".,،؛;:")
+                if not found:
+                    continue
+            tokens.append((kind, found, lineno))
+
+    def neighbour(index, step):
+        index += step
+        while 0 <= index < len(tokens) and tokens[index][0] == "doubtful":
+            index += step
+        return tokens[index][1] if 0 <= index < len(tokens) else None
+
+    open_spots = []
+    for i, (kind, found, lineno) in enumerate(tokens):
+        if kind == "word":
+            continue
+        spot = {"line": lineno, "kind": kind}
+        if kind == "unread":
+            spot.update(before=neighbour(i, -1), after=neighbour(i, 1))
+        else:
+            word = tokens[i - 1][1] if i and tokens[i - 1][0] == "word" else None
+            spot.update(word=word, before=neighbour(i - 1, -1) if word else None, after=neighbour(i, 1))
+            others = {}
+            for hit in search_lexicon(rasm_q=word) if word else ():
+                if hit["matched_form"] != word:
+                    others.setdefault(hit["matched_form"], hit["match_tier"])
+            spot["same_or_near_skeleton"] = [
+                {"matched_form": form, "match_tier": tier} for form, tier in list(others.items())[:5]]
+        open_spots.append(spot)
+
+    # Formula lookups skip the doubt marks but keep unread gaps as real gaps.
+    words = [(w.replace("\u0654", "").replace("\u200c", ""), lineno)
+             for kind, w, lineno in tokens if kind != "doubtful"]
+    plain = [w for w, _ in words]
+    last_predicate = max((i for i, w in enumerate(plain) if w in _FINAL_PREDICATES), default=None)
+    formula_gaps = []
+    for trigger, companions, back, ahead, last_only, note in FORMULA_CHECKS:
+        size = len(trigger)
+        for i in range(len(plain) - size + 1):
+            if tuple(plain[i:i + size]) != trigger or (last_only and i != last_predicate):
+                continue
+            window = plain[max(0, i - back):i] + plain[i + size:i + size + ahead]
+            if not any(c in window for c in companions):
+                formula_gaps.append({
+                    "line": words[i][1], "found": " ".join(trigger), "look_for": list(companions),
+                    "context": " ".join(plain[max(0, i - 3):i + size + 3]), "note": note})
+    return {"passed": not open_spots and not formula_gaps, "open_spots": open_spots, "formula_gaps": formula_gaps}
+
+
 def main():
     ap = argparse.ArgumentParser(description="Siyakat Rasm Solver, Rumûzât Lexicon & Ottoman Unicode Linter")
     mode = ap.add_mutually_exclusive_group()
@@ -498,6 +583,7 @@ def main():
     genres.add_argument("--prefer-genre", choices=GENRES, action="append", default=[],
                         help="Prefer these genres on tied --rasm/--scan matches without excluding others. Repeatable")
     mode.add_argument("--lint", help="Check Ottoman text (or @path/to/file) for forbidden Arabic/Persian Unicode characters")
+    mode.add_argument("--review", help="Check a draft (or @path/to/file) for unread/doubtful spots and absent formula companions")
     ap.add_argument("--json", action="store_true", help="Output JSON (default behavior)")
     args = ap.parse_args()
 
@@ -507,17 +593,19 @@ def main():
         ap.error("--prefer-genre requires --rasm or --scan.")
     if any(q is not None and not q.strip() for q in (args.rasm, args.sigil, args.query, *(args.scan or []))):
         ap.error("Empty search term.")
-    if args.lint is not None:
+    if args.lint is not None or args.review is not None:
+        option, raw = ("--lint", args.lint) if args.lint is not None else ("--review", args.review)
         if args.genre:
-            ap.error("--genre cannot be combined with --lint.")
-        raw = args.lint
+            ap.error(f"--genre cannot be combined with {option}.")
         if raw.startswith("@"):
             try:
                 with open(raw[1:], encoding="utf-8") as f:
                     raw = f.read()
             except (OSError, UnicodeError) as exc:
                 ap.error(str(exc))
-        res = lint_ottoman_unicode(raw)
+        if option == "--review" and not raw.strip():
+            ap.error("Empty draft.")
+        res = lint_ottoman_unicode(raw) if option == "--lint" else review_draft(raw)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         sys.exit(0 if res["passed"] else 1)
 

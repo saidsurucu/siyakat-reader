@@ -16,13 +16,14 @@ siyakat-reader/
 │   ├── 02_divan_rakamlari_and_fractions.md          # Divan rakamları, Unicode U+1ED00 tablosu, yüzyıl evrimi ve 96 paydalı kesirler
 │   ├── 03_abbreviations_and_formulas.md             # Rumûzât, Hicrî/Malî takvim, Sıvış yılı, kontrol şerhleri ve tek varak tahvîl/tezkire şablonları
 │   ├── 04_defter_genres_and_merdiven.md             # Defter türleri, Merdiven yöntemi ve JSON muhasebe denetim şablonları
-│   └── 05_alternative_readings.md                   # Kelime sınırları, ekli biçimler ve bağımsız ikinci okuma
+│   ├── 05_alternative_readings.md                   # Kelime sınırları, ekli biçimler ve bağımsız ikinci okuma
+│   └── 06_solved_teslim_tezkiresi_1132.md           # Kelime kelime çözümlü tezkire, çizgi sahipliği ve karışan şekiller
 ├── resources/
-│   ├── plates/                                      # 13 yüksek çözünürlüklü paleografik karşılaştırma levhası (plate_01..13.png)
+│   ├── plates/                                      # 14 yüksek çözünürlüklü paleografik karşılaştırma levhası (plate_01..14.png)
 │   └── siyakat_extended_lexicon.json                # Fekete 1-105 ligatürleri, tezkire şablonları ve Zafer Şık siyakat lügati (toplam 1.358 madde)
 ├── scripts/
 │   ├── siyakat_image_prep.py                        # 16-bit TIFF güvenli okuma, çift varak ayırma, deskew, bleed-through bastırma, ham (--raw) ve döndürülmüş (--rotate) 2.5x kesit
-│   ├── siyakat_lexicon.py                           # Noktasız rasm çözücü, 1.358 maddelik siyakat sözlüğü (14 belge türü) ve Unicode linter
+│   ├── siyakat_lexicon.py                           # Noktasız rasm çözücü, 1.358 maddelik siyakat sözlüğü (14 belge türü), taslak denetimi (--review) ve Unicode linter
 │   └── siyakat_math_audit.py                        # Unicode Ottoman Siyaq kodlayıcı/çözücü, rasyonel Merdiven/defter denetçisi ve takvim/ölçü çevirici
 └── tests/
     └── test_siyakat.py                              # Birim ve CLI doğrulama test paketi (unittest)
@@ -66,6 +67,7 @@ python3 scripts/siyakat_lexicon.py --sigil "ق"            # Tek/çok harfli kı
 python3 scripts/siyakat_lexicon.py --query "narh"         # Latin harfli okunuş ve anlam alanlarında anahtar kelime araması
 python3 scripts/siyakat_lexicon.py --genre tezkire        # Tek varak tahvîl, irsâliye, hazine tezkiresi ve ruûs şablonları
 python3 scripts/siyakat_lexicon.py --genre evkaf          # Defter türüne göre mali klişeler (tahrir, cizye, mevacib, evkaf, kontrol, lugat...)
+python3 scripts/siyakat_lexicon.py --review @taslak.txt   # Teslimden önce: okunamayan/tereddütlü yerler ve eşi eksik kalıplar
 python3 scripts/siyakat_lexicon.py --lint @transkript.md  # Arapça U+0643/064A/0649/0629 ve Farsça rakam (U+06F0-06F9) denetimi
 ```
 

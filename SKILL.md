@@ -20,6 +20,7 @@ description: >-
 | Kısaltma, ay, kıst, tarih, iptal şerhi ve tek varak tahvîl/tezkire şablonları | [Rumuzlar, takvim ve tezkire şablonları](references/03_abbreviations_and_formulas.md) |
 | Defter düzeni, vergi, ücret, hesap türleri ve JSON girdileri | [Defter türleri ve denetim örnekleri](references/04_defter_genres_and_merdiven.md) · Levha 10, 12–13 |
 | Kararsız harf, kelime sınırı, ekli biçim veya bağımsız ikinci okuma | [Alternatif okumaları sınama](references/05_alternative_readings.md) · `--scan` |
+| Tek varak tezkirede şekli şekle karşılaştırma, uzun çizgilerin sahibi, sık karışan harfler | [Çözümlü teslîm tezkiresi](references/06_solved_teslim_tezkiresi_1132.md) · Levha 14 |
 
 İlgili başlıktaki levhayı bir görsel görüntüleyiciyle aç. Önce aynı kâtibin açık örneklerini ara. Sonra levhadaki harf, rakam veya örnek numarasıyla karşılaştır. Yalnız inceleyebildiğin levha ve hücreye atıf yap.
 
@@ -53,13 +54,14 @@ python3 scripts/siyakat_image_prep.py "$BELGE" --out-dir "$CIKTI" \
 ## Satırı ve hesabı oku
 
 1. **Önce görüntü.** Sözlük ve şablonlara bakmadan ham kesitte seçilen harf iskeletini (*rasm*) ve olası kelime sınırlarını belirle. Tereddütlü yerde hangi çizginin hangi harfe ait olduğu değişiyorsa iki olasılığı da koru. Kâtip boşluk bırakmış olsa bile bir parçanın önceki kelimeye veya sonraki satıra bağlanıp bağlanmadığını denetle.
+   - **Uzun çizgilerin sahibi:** Harfleri okumadan önce satırdaki her uzun yatay veya çapraz çizgiyi tek bir kelimeye bağla. Sağ ucunda yukarı diş olan çizgi çoğu kez son `ل / ی / ب / ت` harfidir ve üstündeki yazı başka kelimelerdir. Sahibi bulunamayan çizgiyi açık bırak, altındaki veya üstündeki harfe katma. Örnekler için `plate_14`.
 2. **Sonra bağlam.** Başlığa ve düzene göre geçici bir belge türü seç. Tek varak ortasında 2–6 satırlık müstakil kayıtlarda `--genre tezkire` ile şablonlara bak. Belge türü kelime dağarcığını sınırlamaz. Bir satırda farklı kalemlere ait terimler, takvimler ve birimler bulunabilir.
    - **Belirsiz okumalar.** Kelime sınırı şüpheliyse veya görünen harfler kalıba uymuyorsa [alternatif okuma adımlarını](references/05_alternative_readings.md) uygula. Aynı kesitin farklı iskeletlerini tekrarlı `--scan` ile karşılaştır. `--prefer-genre` eşdeğer adayları sıralar, `--genre` diğer türleri eler. Özellikle ad, unvan, tutar veya tarih sonucu değiştiriyorsa ilk tahmini görmeyen ikinci bir okuyucudan yararlanabilirsin. Tek ajanla da karşı okuma yapabilirsin.
    - **İlk kelimeye ve tek mali çerçeveye kilitlenme:** Çift kanatlı `تحویل` başlığının hemen altına sıkışan ilk ibarede tek bir tahmin veya bağlama saplanıp tüm satırı ona göre kurgulama; `ع اقچه =` (`عن اقچهٔ ...`), `عن مال ...` ve `[Şahıs adı + unvan]` kalıplarını, tamlayanlarda ise **evkâf**, **mukâtaa/gümrük**, **cizye** ve **avârız/sefer** çerçevelerini paralel sına.
    - **Halkasız yatay `ـف`, zincirleme keşîdeler ve satır sonu izâfeti (`:`):** `ب، س، ف، ق، ک، ن، ی` sonlarının sola düz uzanan yatay kuyruklarını üstüne geri dönülerek yazılmış sonraki ibareden ayır. Sonda **`ف` (`ـف`; ör. `مصرف`, `سیف`, `اوقاف`)** çoğu kez baş halkasını kaybedip `ـی / ـن` gibi düz yatay çizgiye dönüşür; halka yok diye `ـف` adaylarını eleme. Bir kelimenin yatay keşîdesi üstündeki istifi yalnız tek kelimelik unvan sanma; iki kelimelik muhasebe zarflarının da keşîde üstüne binip kendi son kuyruğunu sonraki ibarenin altına basamaklı uzatabileceğini hesaba kat ve birleşik `--rasm` sorgusu koştur. Satır sol uçta `:` veya `=` ile bitiyorsa alt satırın ilk kelimesini tamlayan olarak bağla.
    - **Üstten örten `سنه` çizgisi:** Yıl rakamından önceki yatay `سنه` keşîdesinin altında iki küçük harf varsa `فی <gün> <ay>` yanında `در` ihtimalini de sına.
    - `--rasm` aramasında gerekirse `--strict` ile başla, ardından gevşek (*loose*) adaylara ve Fekete `plate_06` (1–105) hücrelerine bak. Noktasız kişi ve yer adlarını kesinleştirme. `مزبور` gibi göndermeleri metinde koru, açıklamada dayanağı varsa `[= yukarıda geçen …]` biçiminde çöz.
-3. **Kalemleri toplamadan önce** yazılı `اصل مال`, `یکون`, `منها` ve `الباقی` tutarlarını bağımsız kaydet. Belirsiz, çok basamaklı veya kritik rakamları yakın kesitte kontrol et. Sıfır işareti bulunmayan divan rakamlarını aynı sayfadaki `٠١٢٣٤٥٦٧٨٩` dizisinden ayır.
+3. **Kalemleri toplamadan önce** yazılı `اصل مال`, `یکون`, `منها` ve `الباقی` tutarlarını bağımsız kaydet. Belirsiz, çok basamaklı veya kritik rakamları yakın kesitte kontrol et. Sıfır işareti bulunmayan divan rakamlarını aynı sayfadaki `٠١٢٣٤٥٦٧٨٩` dizisinden ayır. Bir rakamın başı üstteki veya yandaki çizgiye değiyorsa önce o çizginin sahibini bul. Sahibi başka bir kelimeyse çizgiyi rakama katma. Belirlenemiyorsa bütün adayları (ör. `١١٣٢` / `١٢٣٢`) eşit ağırlıkla ver, hiçbirini metinde öne çıkarma ve belgeyi tek yıla tarihleme.
 4. Miktarı, fiyatı, tutarı ve para birimini ayrı tut. Kileyi akçeye ekleme. Sikke dökümünü ikinci kez toplama. Açıkça iptal edilen, mükerrer veya hâric-i yekûn kalemini `"include": false` ile dışarıda bırak ve sebebini sakla. Okunamayan tutara sıfır verme.
 5. Fark çıkarsa önce kapsam, devir, düşümler, birim, kur ve kesirleri, ardından `60/80`, `600/800`, `7/9` ve `4/6` gibi benzer şekilleri yeniden incele. İlk okumayı koru. Düzeltme yaparsan görsel dayanağını göster. Sebebi kanıtlanamayan farkı açık bırak.
 
@@ -78,6 +80,18 @@ python3 scripts/siyakat_math_audit.py audit '{"type":"merdiven","stated_total":"
 ```
 
 `--query` sözlükte Latin harfli okunuş, anlam ve Osmanlıca alanlarında arar, Türkçe işaretler yazılmasa da eşleşir. `date` komutunda ay numarası Hicrî takvimde 1 Muharrem ile 12 Zilhicce arasındadır, `--calendar mali` ile 1 ocak ve 3 marttır. `audit` çıkış kodu 0 uyum, 1 fark veya karşılaştırma yokluğu, 2 geçersiz girdi demektir. Kod 1 geldiğinde çıktıyı hata sayma, `checks` ve `diagnostics` alanlarını oku.
+
+## Teslimden önce zorunlu tarama
+
+Bu adımı tek satırlık işler dışında atlama. Taslağı Arap harfleriyle bir dosyaya yaz, okunamayan yere `[؟]`, tereddütlü kelimenin ardına `(؟)` koy.
+
+```bash
+python3 scripts/siyakat_lexicon.py --review "@/tam/yol/taslak.txt"
+```
+
+1. `open_spots` içindeki her yer için ham kesite dön. Çizgilerin sahibini yeniden belirle, en az iki farklı iskelet yaz ve ikisini tek komutta `--scan` ile karşılaştır. `(؟)` için araç aynı veya yakın iskeletli başka biçimleri `same_or_near_skeleton` alanında verir. Liste boşsa iskeletin kendisi yanlış olabilir.
+2. `formula_gaps` içindeki her eksik için görüntüde `look_for` kelimesini ara. Çoğu kez hemen yanındaki, başka okuduğun kelimedir (ör. `شده` ardında `برموجب` sanılan `فرموده`). **Görüntüde karşılığı yoksa metne ekleme**, eksik bırak.
+3. Metin değiştiyse taramayı yinele. Kod 1 metnin yanlış olduğunu değil, bakılacak yer kaldığını gösterir. Sınadığın hâlde açık kalan yerde hangi okumaları neden elediğini sonuçta kısaca belirt.
 
 ## Sonucu sun
 

@@ -60,7 +60,8 @@ Belgenin tarihine ilişkin ipuçlarını `plate_07` ile, el yazısı biçimlerin
 2. **XVI. Yüzyıl (Klasik Kanûnî Dönemi Tahrir ve Rûznâmçe Üslubu):** Rakamlar kompakt ve köşeli standart formuna kavuşur; tahrifat kilidi olarak bitiş noktası (`.`) ve `هیچ` (*hîç*) düzenli kullanılır.
 3. **XVII–XVIII. Yüzyıl (İşlek Başmuhâsebe / Cizye / Evkâf Kırması):** Sürat nedeniyle dişler düzleşir; `60` (*sittîn*) ile `80` (*semânîn*) ve `7` ile `9` birbirine çok yaklaşır. Yekûn sağlaması olmadan tek başına gözle okuma risklidir!
 4. **Çift rakamlı kayıtlar.** Siyakat rakamının altında veya üstünde Arap-Hint rakamlarıyla bir sayı görülebilir. Önce iki sayıyı bağımsız okuyun. Hizayı, mürekkebi ve varsa tashih şerhini kontrol edin. Farklı değerleri ayrı ayrı raporlayın.
-5. **Geç dönem.** Usûl-i muzaafa ve başka yazı türlerine geçiş sırasında bir arada kullanılan sistemler bulunabilir.
+5. **Çizgiye değen yıl rakamı.** Yıl rakamının başı üstteki uzun çizgiyle birleşiyorsa çizginin sağdaki sahibini izleyin. `plate_14` hücre 4.11'de `٢` sanılan rakam `١`'dir. Üstündeki çizgi `استانبول` kelimesinin `ل` harfidir. Sahibi bulunamıyorsa adayları eşit ağırlıkla raporlayın.
+6. **Geç dönem.** Usûl-i muzaafa ve başka yazı türlerine geçiş sırasında bir arada kullanılan sistemler bulunabilir.
 
 ---
 

@@ -161,6 +161,54 @@ class DatesAndSearch(unittest.TestCase):
         self.assertTrue(lex.lint_ottoman_unicode("کی ٤")["passed"])
 
 
+class DraftReview(unittest.TestCase):
+    FIRST_DRAFT = (
+        "[؟] در ید الحاج عیسی (؟) ابن محمد [؟] عطاران\n"
+        "خزینهٔ بیرونی و قید (؟) و تسلیم شده برموجب اخراج (؟) در سنه ١٢٣٢ (؟)\n"
+        "برموجب تمسک (؟) الحاج احمد سر خزینهٔ بیرونی و با فرمان شریف")
+    CORRECT = (
+        "به قرال اسوج اهدا و ارسال شده و بعد ازین\n"
+        "خزینهٔ بیرونی وضع و تسلیم شده فرموده الواقع در سنه ١١٣٢\n"
+        "برموجب ممهور تمسک الحاج احمد سر خزینهٔ بیرونی و با فرمان شریف")
+
+    def test_missing_companions_are_reported_at_their_line(self):
+        gaps = lex.review_draft(self.FIRST_DRAFT)["formula_gaps"]
+        self.assertEqual([(g["line"], g["found"], g["look_for"][0]) for g in gaps],
+                         [(2, "شده", "فرموده"), (2, "در سنه", "الواقع"), (3, "تمسک", "ممهور")])
+
+    def test_open_spots_keep_kind_line_and_context(self):
+        spots = lex.review_draft(self.FIRST_DRAFT)["open_spots"]
+        self.assertEqual([s["kind"] for s in spots],
+                         ["unread", "doubtful", "unread", "doubtful", "doubtful", "doubtful", "doubtful"])
+        self.assertEqual((spots[0]["before"], spots[0]["after"]), (None, "در"))
+        self.assertEqual((spots[1]["word"], spots[1]["before"], spots[1]["after"]), ("عیسی", "الحاج", "ابن"))
+        self.assertEqual((spots[-1]["line"], spots[-1]["word"], spots[-1]["after"]), (3, "تمسک", "الحاج"))
+
+    def test_complete_text_passes_and_only_the_last_predicate_is_checked(self):
+        self.assertEqual(lex.review_draft(self.CORRECT), {"passed": True, "open_spots": [], "formula_gaps": []})
+
+    def test_an_unread_gap_does_not_satisfy_a_formula(self):
+        gaps = lex.review_draft("تسلیم شده [؟] الواقع در سنه")["formula_gaps"]
+        self.assertEqual([g["found"] for g in gaps], ["شده"])
+        self.assertFalse(lex.review_draft("تسلیم شده (؟) فرموده")["formula_gaps"])
+
+    def test_doubtful_word_lists_other_forms_of_the_same_skeleton(self):
+        spot = lex.review_draft("جماعت (?)\nحاسل (?)")["open_spots"][1]
+        self.assertIn("حاصل", [c["matched_form"] for c in spot["same_or_near_skeleton"]])
+
+    def test_cli(self):
+        cmd = [sys.executable, "-B", "scripts/siyakat_lexicon.py", "--review"]
+        for draft, code in ((self.FIRST_DRAFT, 1), (self.CORRECT, 0), ("  ", 2)):
+            run = subprocess.run([*cmd, draft], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(run.returncode, code, run.stderr)
+
+    def test_guides_only_link_to_existing_files(self):
+        for page in (ROOT / "SKILL.md", *sorted((ROOT / "references").glob("*.md"))):
+            for link in re.findall(r"\]\(([^)#]+)\)", page.read_text(encoding="utf8")):
+                if "://" not in link:
+                    self.assertTrue((page.parent / link).resolve().exists(), f"{page.name}: {link}")
+
+
 class UncertainReadings(unittest.TestCase):
     def test_one_missing_letter_in_an_inflected_root(self):
         for query, root in (("مزعه‌ها", "مزرعه"), ("متویان", "متولی"), ("مقاعه‌ها", "مقاطعه")):

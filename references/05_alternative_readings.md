@@ -36,3 +36,5 @@ Tek ajanla denetimde önce dar kesitteki şekilleri, sonra geniş kesitteki bağ
 ## 4. Son kararı ver
 
 İki okumayı aynı konumda karşılaştır. Hangi aday bütün çizgileri açıklıyor? Hangisi komşu kelimeden çizgi alıyor veya görünmeyen bir harf gerektiriyor? Kâtibin benzer harfleri, izâfet zinciri ve komşu kayıtlardaki paralel ifadelerle kontrol et. Ajanların uzlaşması, sözlük sırası veya hesabın tutması tek başına yeterli değildir. Ayrım yapılamıyorsa belirsizliği yalnız o bölümde koru.
+
+Karar verdikten sonra bütün taslağı `--review` ile tara. Bu tarama açık kalan yerleri ve eşi okunmamış kalıpları bir arada gösterir. Adımları [SKILL.md](../SKILL.md) dosyasının “Teslimden önce zorunlu tarama” bölümündedir.

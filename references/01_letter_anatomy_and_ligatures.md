@@ -38,11 +38,13 @@ Görsel karşılaştırma için ilgili levhayı açıp belge kesitiyle yan yana 
 | **Sin / Şın (`س ش`)** | Dişli (*dendâneli*) veya tamamen dişsiz düz/hafif dalgalı çekme (*keşîde*) halinde yazılır. Sonda çanağı düz sola uzayabileceği gibi kısa çanak da yapabilir; `ـی` ile karıştırmamak için altında gerçekten izâfet (`:`) olup olmadığını sonraki kelimeyle tamlama kurup kurmadığından denetle. |
 | **Fe (`ف`) ve Kaf (`ق`)** | Başta ve ortada noktasız yazıldıklarında **birebir aynı** görünebilirler (`فراغت` vs `قرار`; Fekete s. 42). **Kritik Sonda `ـف` Kuralı:** Kelime sonundaki `ف` (`ـف`; ör. `سیف`, `مصرف`, `اوقاف`) çoğu kez baş halkasını tamamen kaybedip dikey inişten sonra 90° sola dümdüz uzayan yatay bir keşîdeye dönüşür (Yazır `plate_03` s. 38). Sonda halka yok diye `ـف` adaylarını asla eleme; düz yatay `ـی`, `ـن`, `ـب` ve `ـک` ile birlikte sına. |
 | **Kef / Gâf (`ک گ`)** | Sonda kuyruğu içeri kıvrılmaz; ya yatay sola dümdüz uzar ya da dikey gövdeye paralel yukarı doğru dikilir (`L` veya `U` gibi). |
+| **Lâm (`ل`) sonda** | İki biçimi kolay kaçar. Ya sağ ucu yukarı dişli, sola çok uzayan bir taban çizgisi olur ve üstüne sonraki kelimeler yazılır (`استانبول`, `plate_14` hücre 3.6). Ya da dik iner ve alt ucu küçük bir halkayla kapanır (`قرال`, `ارسال`, 2.4 ve 2.8). Bu halkayı `و / ق / م` ile karıştırma. |
+| **Ayn (`ع`) sonda** | Kuyruğu son `ج / ح` gibi sağa döner (`الواقع`, `plate_14` hücre 4.8). Kelimeyi kuyruğa göre değil, baştaki harflere göre ayır. |
 | **Lâm-Elif (`لا`)** | Alt uçları birbirine bağlı **iki paralel dikey çizgi (`⊔` / `V`)** şeklini alır (Fekete s. 42). |
 | **Mîm (`م`)** | Başta gözü çoğu kez kapanmaz; `م` harfinden sonra kalem sebepsizce aşağı düşerek sanki ikinci bir *mîm* varmış görüntüsü verir (`مصطفی` kelimesinin `ممصطفی` gibi görünmesi; `و من` -> `و ممن`; Fekete s. 42). |
 | **Nûn (`ن`)** | Müstakil halde tam kapalı küçük bir **daire (`o`)** şeklini alır! (Hicrî *Ramazân* ayı kısaltması olan `ن` bu yüzden küçük bir halka gibi görünür.) Sonda ise kıvrılmayıp dikey gövdeye paralel yukarı çıkabilir. |
 | **Vâv (`و`)** | **İki farklı kuyruk:** Bağlaç olan *ve* (`و` = "ve") yazılırken kuyruğu **yukarı** şahlanır; kelime içi normal `و` harfinde ise kuyruk hafif **aşağı** iner (Fekete s. 42). |
-| **He (`ه`)** | Müstakil `ه` bazen tek bir **nokta** kadar küçülür, bazen üstü açık yarım daire (`ٮ`) olur. |
+| **He (`ه`)** | Müstakil `ه` bazen tek bir **nokta** kadar küçülür, bazen üstü açık yarım daire (`ٮ`) olur, bazen de müstakil `ن` gibi **kapalı bir halka** çizer (`شده`, `plate_14` hücre 4.6). |
 | **Hemze (`ء`)** | Üst üste iki nokta (`:`) veya üst üste iki eğik kısa çizgi (`=`) şeklinde yazılır. Satırın en sol ucunda `:` varsa satırlar arası izâfet zinciridir; alt satırın ilk kelimesini tamlayan olarak bağlayın. |
 
 ---

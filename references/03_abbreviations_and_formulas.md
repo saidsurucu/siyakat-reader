@@ -122,11 +122,15 @@ Siyakat metinlerinde bir kez yazılan şahıs, köy veya vakıf adı alt satırl
 3. **Mahsup ve Başmuhasebe Hazine Tezkiresi Şablonu:**
    - Taşrada yerinde sarf edilip hazinece hem gelir hem gider kaydedilen mahsup makbuzlarında standart kapanış:
      > `... تسلیم کرده و خزانهٔ عامره ایراد و مصرف عن محاسبهٔ اول تذکرهٔ خزانه نوشته برموجب امر شریف المؤرخ فی [Tarih] و حجت ظهریهٔ مولانا [Kadı Adı] قاضیٔ [Kaza] و درکنار قلم محاسبهٔ اول و با فرمان شریف`
-4. **Üstten Örten `سنه` Keşîdesi (`در سنه` vs `فی <gün> <ay> سنه`):**
+4. **Teslîm Tezkiresi Şablonu** (çözümlü örnek: [Levha 14](06_solved_teslim_tezkiresi_1132.md)):
+   > `تسلیم به [alan kişi + görevi] که پیش ازین ... و به خزینهٔ بیرونی وضع و تسلیم شده فرموده الواقع در سنه [yıl] برموجب ممهور تمسک [alan kişi] و با فرمان شریف`
+   - `تسلیم` ardındaki küçük kanca alıcıyı gösteren `به` olabilir. `عن` ile birlikte sına, çünkü para veya eşyanın yönünü değiştirir.
+   - **Birlikte gelen kelimeler:** `شده → فرموده`, `الواقع → در سنه`, `ممهور ↔ تمسک`, `با فرمان → شریف / عالی`. Biri okunup öteki okunmadıysa eşini görüntüde ara. `--review` bu çiftleri denetler. Görünmeyen eşi metne ekleme.
+5. **Üstten Örten `سنه` Keşîdesi (`در سنه` vs `فی <gün> <ay> سنه`):**
    - XVII–XVIII. yy. tezkirelerinde tarih sonundaki **`سنه`** kelimesi çoğu kez sola düz yatay bir çizgi halinde çekilip sol uçta aşağı çengellenir ve Hicrî yıl sol uca yazılır.
    - Bu yatay `سنه` çizgisinin hemen altında iki küçük harf varsa **`در`** (gün/ay belirtilmeyen yıl kaydı) ile önünde `فی` bulunan **`<gün> <ay rumuzu>`** ihtimallerini birlikte kontrol edin.
-5. **Ters Yazılmış Kenar ve Köşe Şerhleri:**
+6. **Ters Yazılmış Kenar ve Köşe Şerhleri:**
    - Tek varaklık evrakın kenar ve köşelerindeki imza/şerhler sayfaya yan veya baş aşağı atılmış olabilir. Kesiti okumadan önce döndürün (`--rotate`) ve 2. bölümdeki kontrol işaretleri tablosundaki adaylarla karşılaştırın.
-6. **Vakıf Cihet ve Ruûs Kayıt Şablonları:**
+7. **Vakıf Cihet ve Ruûs Kayıt Şablonları:**
    - `قید شده — مجدداً از آن سبب که برای توجیه ... با عرض ... و رؤوس همایون` (*Kayd şüde: müceddeden ez-ân sebeb ki...*, Yazır 1983 s. 156).
    - `برات جدید ستاده به نام ... بر وجه مشروطه آمد با عرض ...` (*Berât-ı cedîd sitâde be-nâm-ı...*, Yazır 1983 s. 157).
