@@ -131,7 +131,13 @@ git clone https://github.com/saidsurucu/siyakat-reader.git \
 ```
 
 ### Claude.ai / Claude Desktop
-Repo klasörünü `.zip` haline getirip **Settings → Capabilities → Skills** bölümünden yükleyin.
+Depoyu `.git` geçmişi olmadan ve skill adını taşıyan bir klasörle paketleyip Claude'un Skills bölümünden yükleyin:
+
+```bash
+git archive --format=zip --prefix=siyakat-paleography/ -o siyakat-paleography.zip HEAD
+```
+
+Hesaba yüklenen kopya depoyla eşitlenmez. Güncellemeden sonra paketi yeniden oluşturup yükleyin.
 
 ---
 
